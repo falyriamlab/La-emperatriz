@@ -1,8 +1,9 @@
 {
   "header": { "logoAlt": "Puente — Consultoria cultural", "skipToContent": "Ir para o conteúdo", "languageLabel": "Idioma", "cta": "Começar meu processo" },
   "hero": {
-    "title": "A Imperatriz é a mentoria que todas nós precisamos.",
-    "subtitle": "Um processo de acompanhamento para que seu projeto cultural se encaminhe, germine e se expanda — a partir da sensibilidade, do prazer e da estrutura.",
+    "brand": "A Imperatriz",
+    "title": "Ajudamos você a viver dignamente do que você faz",
+    "subtitle": "Um processo vivo de acompanhamento para que seu projeto cultural se encaminhe, germine e se expanda — com sensibilidade, prazer e estratégia.",
     "badge": "Mentoria individual de 4 meses",
     "ctaPrimary": "Começar meu processo",
     "ctaSecondary": "Veja como funciona"
