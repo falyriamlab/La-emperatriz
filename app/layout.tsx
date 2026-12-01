@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Newsreader } from "next/font/google";
+import es from "@/lib/i18n/es.json";
 import { LanguageProvider } from "@/lib/i18n/LanguageContext";
 import "./globals.css";
 
@@ -25,10 +26,12 @@ const newsreader = Newsreader({
   style: ["italic"],
 });
 
+// Search-result texts live in the dictionaries (meta.*). The site has one URL
+// per page for both languages and the first render is Spanish, so the static
+// metadata is Spanish; meta.* in pt.json keeps the Portuguese copy ready.
 export const metadata: Metadata = {
-  title: "La Emperatriz — Mentoría cultural | Puente",
-  description:
-    "La emperatriz — un proceso vivo para cogestar y encaminar tus proyectos culturales. Mentoría de Puente, consultora de gestión cultural.",
+  title: es.meta.home.title,
+  description: es.meta.home.description,
 };
 
 export default function RootLayout({

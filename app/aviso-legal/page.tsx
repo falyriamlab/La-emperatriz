@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import es from "@/lib/i18n/es.json";
 import { LegalPage } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Aviso legal — La Emperatriz",
-  description: "Titular de la web de La Emperatriz y condiciones de uso.",
+  title: es.meta.avisoLegal.title,
+  description: es.meta.avisoLegal.description,
 };
 
 export default function AvisoLegalPage() {

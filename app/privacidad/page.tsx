@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import es from "@/lib/i18n/es.json";
 import { LegalPage } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Política de privacidad — La Emperatriz",
-  description: "Qué datos personales trata Puente, para qué, durante cuánto tiempo y cómo ejercer tus derechos.",
+  title: es.meta.privacidad.title,
+  description: es.meta.privacidad.description,
 };
 
 export default function PrivacidadPage() {

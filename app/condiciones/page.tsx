@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import es from "@/lib/i18n/es.json";
 import { LegalPage } from "@/components/legal/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Condiciones de compra — La Emperatriz",
-  description: "Condiciones de compra de La Emperatriz, la mentoría individual de Puente.",
+  title: es.meta.condiciones.title,
+  description: es.meta.condiciones.description,
 };
 
 export default function CondicionesPage() {

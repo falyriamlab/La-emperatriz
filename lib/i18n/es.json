@@ -1,4 +1,10 @@
 {
+  "meta": {
+    "home": { "title": "La Emperatriz: mentoría cultural para creadoras | Puente", "description": "Mentoría individual de 4 meses para creadoras culturales: un proceso vivo, con sensibilidad, gozo y estrategia para tu proyecto cultural. Con Puente." },
+    "condiciones": { "title": "Condiciones de compra | La Emperatriz", "description": "Condiciones de compra de La Emperatriz, la mentoría individual de Puente: pago, desistimiento y garantía. Léelas antes de invertir." },
+    "privacidad": { "title": "Política de privacidad | La Emperatriz", "description": "Qué datos personales trata Puente, para qué, durante cuánto tiempo y cómo ejercer tus derechos. Aplica a los formularios de La Emperatriz." },
+    "avisoLegal": { "title": "Aviso legal | La Emperatriz", "description": "Quién es la titular de la web de La Emperatriz y cuáles son las condiciones de uso del sitio." }
+  },
   "header": { "logoAlt": "Puente — Consultora cultural", "skipToContent": "Saltar al contenido", "languageLabel": "Idioma", "cta": "Comenzar mi proceso" },
   "hero": {
     "brand": "La Emperatriz",
@@ -28,7 +34,7 @@
     ]
   },
   "whoFor": {
-    "title": "¿Para quién es esta mentoría?",
+    "title": "¿Para quién es esta mentoría cultural?",
     "yesTitle": "Es para ti si...",
     "yesItems": [
       "Eres una creadora cultural iberoamericana que ama lo que hace.",
@@ -53,7 +59,7 @@
     ],
     "extras": "Las sesiones incluyen resumen, grabación y material complementario (guías y plantillas).",
     "purpose": {
-      "title": "Finalidad",
+      "title": "Qué te llevas de la mentoría",
       "lead": "Saldrás de esta mentoría con más confianza en ti y en lo que haces y con un camino a seguir para que tu proyecto sea sostenible.",
       "intro": "Con nuestras mentorías obtendrás claridad, estructura y coherencia en tu proyecto, que se podrían traducir en:",
       "deliverables": ["Un plan de trabajo de 12 meses", "Un plan de comunicación", "Una estrategia de financiación"],
@@ -64,6 +70,7 @@
   "mentor": {
     "title": "Tu guía en este proceso",
     "name": "Daniela Betancourt",
+    "photoAlt": "Retrato de Daniela Betancourt, fundadora de Puente y mentora de La Emperatriz",
     "role": "Fundadora de Puente · Gestora Cultural",
     "bio": "Especialista en Gestión cultural, Políticas culturales y Cooperación internacional con doble titulación de Máster. Amplia trayectoria en el diseño, la cofacilitación y el análisis de estrategias institucionales de cultura y desarrollo sostenible para organismos internacionales (SEGIB) y Ministerios de Cultura de América Latina. Emprendedora cultural y fundadora de Puente, una consultora cultural que acompaña a creadoras, organizaciones e instituciones culturales iberoamericanas a desarrollar sus proyectos, desde una mirada estratégica y sensible. Es experta en metodologías participativas, mediación comunitaria y gobernanza cultural en entornos multilingües (español, portugués, francés e inglés).",
     "mission": "Mi norte de vida es reivindicar la sensibilidad a través de la diversidad y la soberanía cultural. Sueño con una comunidad viva que nos ayude a sentirnos acompañadas y sostenidas. ¡Justo por eso creé Puente!"

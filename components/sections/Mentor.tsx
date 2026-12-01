@@ -44,7 +44,7 @@ export function Mentor() {
                 sizes="(min-width: 432px) 24rem, calc(100vw - 3rem)"
                 width={768}
                 height={917}
-                alt={t.mentor.name}
+                alt={t.mentor.photoAlt}
                 loading="lazy"
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-contain object-bottom motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:scale-[1.02]"
