@@ -1,4 +1,10 @@
 {
+  "meta": {
+    "home": { "title": "A Imperatriz: mentoria cultural para criadoras | Puente", "description": "Mentoria individual de 4 meses para criadoras culturais: um processo vivo, com sensibilidade, prazer e estratégia para o seu projeto cultural. Com a Puente." },
+    "condiciones": { "title": "Condições de compra | A Imperatriz", "description": "Condições de compra de A Imperatriz, a mentoria individual da Puente: pagamento, desistência e garantia. Leia antes de investir." },
+    "privacidad": { "title": "Política de privacidade | A Imperatriz", "description": "Quais dados pessoais a Puente trata, para quê, por quanto tempo e como exercer seus direitos. Vale para os formulários de A Imperatriz." },
+    "avisoLegal": { "title": "Aviso legal | A Imperatriz", "description": "Quem é a titular do site de A Imperatriz e quais são as condições de uso do site." }
+  },
   "header": { "logoAlt": "Puente — Consultoria cultural", "skipToContent": "Ir para o conteúdo", "languageLabel": "Idioma", "cta": "Começar meu processo" },
   "hero": {
     "brand": "A Imperatriz",
@@ -12,14 +18,14 @@
     "title": "Isso soa familiar?",
     "items": [
       "Você tem um projeto cultural que ama, mas não sabe como dar a ele uma estrutura que o sustente ao longo do tempo.",
-      "Sente que avança sozinha, sem um olhar externo que ajude a compreender com clareza o próximo passo.",
+      "Você sente que avança sozinha, sem um olhar externo que ajude a compreender com clareza o próximo passo.",
       "Você tem dificuldade em encontrar o equilíbrio entre a sensibilidade artística do seu projeto e a disciplina que ele precisa para crescer."
     ],
     "closing": "É para isso que existe A Imperatriz."
   },
   "whatIs": {
     "title": "O que é A Imperatriz?",
-    "paragraph1": "É um processo vivo de acompanhamento estratégico, contribuir ao desenvolvimento orgânico do seu projeto cultural, a partir da sensibilidade, do prazer e da estrutura.",
+    "paragraph1": "É um processo vivo de acompanhamento estratégico para contribuir com o desenvolvimento orgânico do seu projeto cultural, a partir da sensibilidade, do prazer e da estrutura.",
     "paragraph2": "Quando criamos a partir de um lugar coerente e alinhado com o nosso propósito, de mãos dadas com uma guia e com uma comunidade que nos sustenta, o processo criativo se torna mais leve e se alinha com o norte do nosso projeto.",
     "pillars": [
       { "title": "Sensibilidade", "desc": "Honramos a alma do seu projeto." },
@@ -28,7 +34,7 @@
     ]
   },
   "whoFor": {
-    "title": "Para quem é esta mentoria?",
+    "title": "Para quem é esta mentoria cultural?",
     "yesTitle": "É para você se...",
     "yesItems": [
       "Você é uma criadora cultural ibero-americana que ama o que faz.",
@@ -53,7 +59,7 @@
     ],
     "extras": "As sessões incluem resumo, gravação e material complementar (guias e modelos).",
     "purpose": {
-      "title": "Finalidade",
+      "title": "O que você leva da mentoria",
       "lead": "Você sairá desta mentoria com mais confiança em você e no que faz, e com um caminho a seguir para que seu projeto seja sustentável.",
       "intro": "Com nossas mentorias, você obterá clareza, estrutura e coerência no seu projeto, que poderiam se traduzir em:",
       "deliverables": ["Um plano de trabalho de 12 meses", "Um plano de comunicação", "Uma estratégia de financiamento"],
@@ -64,6 +70,7 @@
   "mentor": {
     "title": "Sua guia neste processo",
     "name": "Daniela Betancourt",
+    "photoAlt": "Retrato de Daniela Betancourt, fundadora da Puente e mentora de A Imperatriz",
     "role": "Fundadora de Puente · Gestora Cultural",
     "bio": "Especialista em Gestão Cultural, Políticas Culturais e Cooperação Internacional, com dupla titulação de Mestrado. Ampla trajetória no desenho, na cofacilitação e na análise de estratégias institucionais de cultura e desenvolvimento sustentável para organismos internacionais (SEGIB) e Ministérios da Cultura da América Latina. Empreendedora cultural e fundadora de Puente, uma consultoria cultural que acompanha criadoras, organizações e instituições culturais ibero-americanas no desenvolvimento de seus projetos, a partir de um olhar estratégico e sensível. É especialista em metodologias participativas, mediação comunitária e governança cultural em ambientes multilíngues (espanhol, português, francês e inglês).",
     "mission": "Meu norte de vida é reivindicar a sensibilidade através da diversidade e da soberania cultural. Sonho com uma comunidade viva que nos ajude a nos sentir acompanhadas e sustentadas. Foi exatamente por isso que criei a Puente!"
