@@ -100,12 +100,11 @@ Hooks en `.claude/settings.json` (se ejecutan siempre):
 - **Credenciales**: 9 años de experiencia; Puente forma parte de Madrid Emprende, donde Daniela es mentora. No se menciona "Colombia nos une".
 - **Testimonios**: 5, en carrusel. No afirmes que hay permiso escrito de sus autoras: no está confirmado.
 
-## Pendientes (actualizado al 19/11/2026)
+## Pendientes (actualizado al 30/11/2026)
 
 1. Vista previa al compartir: Val diseña `og-emperatriz.png` y `og-masterclass.png` (1200×630, menos de 300 KB, sin fechas) para `public/og/`. Después: metadatos Open Graph y Twitter, `canonical` y `theme-color`.
 2. Analítica: decide Daniela. Si se añade, hay que actualizar la política de privacidad (hoy dice que no hay analítica).
-3. Tareas de Daniela: quitar a Val el acceso a la hoja y a las carpetas de grabaciones, y activar en Stripe la aceptación de condiciones en los dos links de pago.
-4. Revisión legal de los tres textos y revisión del portugués por una persona nativa.
-5. Opcional: en `/masterclass`, el país es texto libre; para contar por país convendría una lista como en el formulario de contacto.
+3. Titular y subtítulo del Hero (rama `copy/hero-textos`): aprobación de Daniela y revisión del portugués por una persona nativa. Decidir si la frase "desde la sensibilidad, el gozo y la estructura" de "¿Qué es?" también pasa a "con sensibilidad, gozo y estrategia".
+4. Opcional: en `/masterclass`, el país es texto libre; para contar por país convendría una lista como en el formulario de contacto.
 
 Actualiza esta lista cuando cierres o descubras tareas, en el mismo Pull Request del cambio.
