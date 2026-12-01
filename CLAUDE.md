@@ -84,6 +84,7 @@ Agentes en `.claude/agents/`, todos de solo lectura: informan y la sesión princ
 | `guardian-negocio-legal` | Precios, promesas, urgencia, datos personales, analítica, textos legales |
 | `formularios-apps-script` | Formularios, `lib/leads.ts`, `lib/features.ts` o `integrations/apps-script/` |
 | `ux-ui` | Cambios visuales o de maquetación, y cuando Val pida opinión de diseño |
+| `seo-copy` | Cualquier texto, metadato, encabezado, `alt` o enlace nuevo o modificado, y cuando Val pida una revisión de SEO. Corre siempre en segundo plano (`background: true`) |
 
 Hooks en `.claude/settings.json` (se ejecutan siempre):
 - **Stop** → `.claude/hooks/check-i18n.mjs`: si `es.json` y `pt.json` no tienen las mismas claves, no deja terminar el turno hasta corregirlo.
