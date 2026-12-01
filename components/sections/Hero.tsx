@@ -30,7 +30,7 @@ export function Hero() {
         {/* Brand name on its own line in the display serif; the promise below
             stays bold sans. One h1 so the name is part of the page heading. */}
         <h1 className="motion-safe:[animation:hero-rise_0.5s_ease-out_0.1s_both] mt-6 tracking-tight text-crema">
-          <span className="block font-display text-4xl leading-none font-semibold italic sm:text-5xl md:text-6xl">
+          <span className="block font-display text-5xl leading-none font-semibold italic max-[359px]:text-4xl sm:text-7xl md:text-8xl">
             {t.hero.brand}
           </span>
           <span className="sr-only">. </span>
