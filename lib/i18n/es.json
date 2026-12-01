@@ -1,8 +1,9 @@
 {
   "header": { "logoAlt": "Puente — Consultora cultural", "skipToContent": "Saltar al contenido", "languageLabel": "Idioma", "cta": "Comenzar mi proceso" },
   "hero": {
-    "title": "La Emperatriz es la mentoría que necesitamos todas.",
-    "subtitle": "Un proceso de acompañamiento para que tu proyecto cultural se encamine, germine y se expanda — desde la sensibilidad, el gozo y la estructura.",
+    "brand": "La Emperatriz",
+    "title": "Te ayudamos a vivir dignamente de lo que haces",
+    "subtitle": "Un proceso vivo de acompañamiento para que tu proyecto cultural se encamine, germine y se expanda — con sensibilidad, gozo y estrategia.",
     "badge": "Mentoría individual de 4 meses",
     "ctaPrimary": "Comenzar mi proceso",
     "ctaSecondary": "Conoce cómo funciona"

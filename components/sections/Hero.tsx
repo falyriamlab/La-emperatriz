@@ -9,14 +9,6 @@ import { FOCUS_RING_ON_DARK } from "@/components/form/fields";
 export function Hero() {
   const { t } = useLanguage();
 
-  // The brand name ("La Emperatriz" / "A Imperatriz") is always the title's
-  // first two words in both dictionaries — split here so it can carry the
-  // display/italic accent while the rest of the sentence stays bold sans,
-  // without touching the dictionary's title string itself.
-  const words = t.hero.title.trim().split(/\s+/);
-  const accent = words.slice(0, 2).join(" ");
-  const rest = words.slice(2).join(" ");
-
   return (
     <section
       id="hero"
@@ -35,11 +27,16 @@ export function Hero() {
           {t.hero.badge}
         </div>
 
-        <h1 className="motion-safe:[animation:hero-rise_0.5s_ease-out_0.1s_both] mt-6 text-6xl leading-[0.95] font-bold tracking-tight text-crema max-[359px]:text-5xl sm:text-7xl md:text-8xl">
-          <span className="block font-display font-semibold italic">
-            {accent}
+        {/* Brand name on its own line in the display serif; the promise below
+            stays bold sans. One h1 so the name is part of the page heading. */}
+        <h1 className="motion-safe:[animation:hero-rise_0.5s_ease-out_0.1s_both] mt-6 tracking-tight text-crema">
+          <span className="block font-display text-4xl leading-none font-semibold italic sm:text-5xl md:text-6xl">
+            {t.hero.brand}
           </span>
-          <span className="block">{rest}</span>
+          <span className="sr-only">. </span>
+          <span className="mt-4 block text-5xl leading-[0.95] font-bold max-[359px]:text-4xl sm:text-6xl md:text-7xl">
+            {t.hero.title}
+          </span>
         </h1>
 
         <p className="motion-safe:[animation:hero-rise_0.5s_ease-out_0.2s_both] mt-6 max-w-2xl text-lg text-crema/85 italic sm:text-xl">
