@@ -1,6 +1,6 @@
 # Política de privacidad — Puente
 
-Última actualización: 5 de noviembre de 2026.
+Última actualización: 15 de diciembre de 2026.
 
 Esta política explica qué datos personales trata Puente, para qué, durante cuánto tiempo y cómo ejercer tus derechos.
 
@@ -20,6 +20,7 @@ Para cualquier consulta sobre tus datos, escribe a hola@somospuentecultural.com.
 | Formulario de contacto y de sesión semilla | Nombre, correo, teléfono, país, tipo de proyecto y rango de inversión | Responder a tu consulta, contactarte sobre La Emperatriz y preparar la sesión semilla | Tu consentimiento | Hasta 12 meses desde el último contacto |
 | Reserva de la sesión semilla en el calendario | Nombre, correo y la fecha elegida | Agendar la sesión | Tu solicitud de una sesión antes de contratar | Hasta 12 meses desde la sesión |
 | Inscripción a la masterclass | Nombre, correo, teléfono, país, género, sector y proyecto | Gestionar tu inscripción y enviarte información; género y sector, para elaborar métricas y tener una aproximación de tu relación con tu proyecto | Tu consentimiento | Hasta 12 meses desde el último contacto |
+| Formulario «Creamos juntas» | Nombre, país, sector, espacios y modalidad que te interesan, si te interesan contenidos o herramientas sensibles y, si lo dejas, correo o WhatsApp | Conocer qué espacios y herramientas te interesan para diseñar la oferta de Puente y, si dejas un contacto, escribirte sobre ellos | Tu consentimiento | Hasta 12 meses desde el último contacto |
 | Contratación de La Emperatriz | Datos de contacto y de facturación, y resúmenes de las sesiones | Prestar el servicio y facturarlo | El contrato; la facturación, una obligación legal | Mientras dure el servicio; las facturas, el plazo que exija la normativa fiscal y mercantil |
 | Grabaciones de las sesiones | Imagen y voz | Entregarte la grabación | Tu consentimiento | 1 año (apartado 3) |
 | Pausa por fuerza mayor | El justificante que envíes | Valorar la pausa | Tu consentimiento | Hasta resolver la pausa; después se borra |
@@ -34,7 +35,7 @@ Solo grabamos si das tu consentimiento antes de la sesión, y puedes retirarlo c
 - Están disponibles durante 1 año y después se borran. Puedes pedir que se borren antes.
 - Si no das tu consentimiento, no se graba y recibes solo el resumen escrito, al mismo precio.
 
-## 4. Comunidad de WhatsApp de la masterclass
+## 4. Comunidad de WhatsApp
 
 Unirte a la comunidad es opcional. Al hacerlo, tu nombre y tu número son visibles para los demás miembros, y WhatsApp (Meta) trata tus datos según sus propias condiciones. Puedes salir de la comunidad cuando quieras.
 
