@@ -9,6 +9,13 @@
 // it must be set in the build environment (see .github/workflows/deploy.yml).
 
 import type { CountryCode } from "@/lib/countries";
+import type {
+  CountryKey,
+  ModalityKey,
+  SectorKey,
+  SensitiveToolKey,
+  SpaceKey,
+} from "@/lib/creamosJuntas";
 import type { Language } from "@/lib/i18n/LanguageContext";
 
 export type ProjectTypeKey =
@@ -65,6 +72,30 @@ export type MasterclassPayload = {
   submittedAt: string;
 };
 
+/** /creamos-juntas form. Only name, country, sector, spaces, modality and consent are required. */
+export type CreamosJuntasPayload = {
+  name: string;
+  country: CountryKey;
+  sector: SectorKey;
+  /** Only when sector is "otro". */
+  sectorOther: string;
+  spaces: SpaceKey[];
+  /** Only when spaces includes "otro". */
+  spacesOther: string;
+  modality: ModalityKey;
+  wantsSensitiveTools: boolean;
+  /** Only when wantsSensitiveTools is true. */
+  sensitiveTools: SensitiveToolKey[];
+  sensitiveToolsOther: string;
+  /** Optional: an email or a phone/WhatsApp, as typed. */
+  contact: string;
+  language: Language;
+  consent: true;
+  consentAt: string;
+  pageUrl: string;
+  submittedAt: string;
+};
+
 export type SubmitLeadResult = { ok: true } | { ok: false };
 
 const ENDPOINT = process.env.NEXT_PUBLIC_LEADS_ENDPOINT;
@@ -79,6 +110,21 @@ export function submitLead(payload: LeadPayload): Promise<SubmitLeadResult> {
 // "Masterclass" sheet (integrations/apps-script/Code.gs).
 export function submitMasterclass(payload: MasterclassPayload): Promise<SubmitLeadResult> {
   return post({ form: "masterclass", ...payload });
+}
+
+// TODO (step 2): connect to the Apps Script ("form": "creamos-juntas", new
+// sheet + validation in Code.gs). Until then nothing leaves the browser: in
+// development it logs the payload and simulates success; in production it
+// reports an error on purpose, so a visitor's answers are never silently
+// lost (the page is noindex and not linked from anywhere).
+export async function submitCreamosJuntas(payload: CreamosJuntasPayload): Promise<SubmitLeadResult> {
+  if (process.env.NODE_ENV === "development") {
+    console.info("[creamos-juntas] dev payload (not sent):", payload);
+    await new Promise((resolve) => setTimeout(resolve, DEV_FAKE_DELAY_MS));
+    return { ok: true };
+  }
+  console.error("[creamos-juntas] endpoint not connected yet; answers not sent.");
+  return { ok: false };
 }
 
 async function post(payload: object): Promise<SubmitLeadResult> {
