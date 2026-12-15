@@ -8,6 +8,9 @@ una Google Sheet, cada uno en su pestaña:
 - Inscripción de `/masterclass` (`components/masterclass/MasterclassForm.tsx`
   → `submitMasterclass()`, que añade `"form": "masterclass"` al cuerpo) →
   pestaña **"Masterclass"** (ver [más abajo](#inscripciones-a-la-masterclass)).
+- Formulario de `/creamos-juntas` (`components/creamos-juntas/CreamosJuntasForm.tsx`
+  → `submitCreamosJuntas()`, que añade `"form": "creamos-juntas"` al cuerpo) →
+  pestaña **"Creamos juntas"** (ver [más abajo](#respuestas-de-creamos-juntas)).
 
 Las dos usan la misma URL `/exec` y la misma variable
 `NEXT_PUBLIC_LEADS_ENDPOINT`. No forma parte del build de Next: se copia a
@@ -234,6 +237,47 @@ inscripción manda un aviso con el asunto "Nueva inscripción a la masterclass:
 <nombre>" (comparte el límite de 20 avisos por hora con los leads). Si cambian las opciones de género, cambia
 `GENDERS` en `Code.gs` y en `MasterclassForm.tsx` a la vez.
 
+## Respuestas de Creamos juntas
+
+La página `/creamos-juntas` no está enlazada (lleva `noindex`). Cada envío
+añade una fila a la pestaña "Creamos juntas" de la misma hoja, y manda un
+aviso a `NOTIFY_EMAIL` con el asunto "Nueva respuesta en Creamos juntas:
+<nombre>" (comparte el límite de 20 avisos por hora).
+
+El navegador manda **claves** (`espana`, `mentorias`…, de
+`lib/creamosJuntas.ts`) y el script las guarda como **etiquetas en español**
+(`España`, `Mentorías`…), para que la hoja se lea sin traducir. Las listas
+(espacios, herramientas) van en una sola celda, separadas por comas.
+
+Obligatorios: nombre, país, sector, al menos un espacio, modalidad,
+`wantsSensitiveTools` (sí/no) y consentimiento. Los campos "Otro" solo
+cuando se elige "Otro". El contacto es opcional: si viene, correo o teléfono
+válidos. Errores propios, además de `invalid_name`, `invalid_language`,
+`invalid_metadata` y `no_consent`:
+
+| Respuesta | Significado |
+|---|---|
+| `invalid_country`, `invalid_sector`, `invalid_modality` | Clave que no está en `CJ_COUNTRIES`, `CJ_SECTORS` o `CJ_MODALITIES` |
+| `invalid_sector_other` | Sector "Otro" sin texto, o texto que no es texto |
+| `invalid_spaces` | Lista vacía, que no es lista, o con una clave que no está en `CJ_SPACES` |
+| `invalid_spaces_other` | Espacio "Otro" sin texto |
+| `invalid_sensitive` | `wantsSensitiveTools` no es verdadero/falso |
+| `invalid_sensitive_tools` | Clave que no está en `CJ_SENSITIVE_TOOLS` |
+| `invalid_sensitive_tools_other` | Herramienta "Otro" sin texto |
+| `invalid_contact` | Contacto con valor que no es correo ni teléfono |
+
+Columnas de la pestaña "Creamos juntas" (orden de `CREAMOS_JUNTAS_COLUMNS`):
+`submittedAt`, `name`, `country`, `sector`, `sectorOther`, `spaces`,
+`spacesOther`, `modality`, `wantsSensitiveTools` (`Sí`/`No`),
+`sensitiveTools`, `sensitiveToolsOther`, `contact`, `language`, `consent`,
+`consentAt`, `pageUrl`, `receivedAt`.
+
+Si cambian las opciones (países, sectores, espacios, modalidades,
+herramientas), cambian a la vez `lib/creamosJuntas.ts`, `es.json` / `pt.json`
+y las listas `CJ_*` de `Code.gs`; una prueba comprueba que coinciden. Si
+cambian las columnas, borra la fila de encabezados de la pestaña (o la
+pestaña entera) antes de publicar la nueva versión.
+
 ## Pruebas
 
 `Code.gs` se prueba en Node, sin Google: `tests/harness.mjs` lo carga con
@@ -255,6 +299,7 @@ resuelva Node y no la terminal. Sale con código 0 si todo pasa.
 |---|---|
 | `tests/contact.test.mjs` | Formulario de la landing (hoja "Leads"): las 59 pruebas originales más una que comprueba que, con el valor real de `NOTIFY_EMAIL`, el aviso va a `hola@somospuentecultural.com` — `REQUIRED` sincronizado con el formulario, validación campo por campo, apóstrofo anti-fórmula, metadatos y `form` que no son texto (→ `invalid_metadata` / `invalid_form`), aviso por correo (la fila se escribe antes del correo y un fallo del correo no cambia la respuesta), límite de 20 avisos/hora y paridad con `ContactForm.tsx`. |
 | `tests/masterclass.test.mjs` | Inscripción de `/masterclass` (hoja "Masterclass"): enrutado por `form` (desconocido, `constructor`, `__proto__`, `"Masterclass"`, `" masterclass"`, o no texto como `["masterclass"]`, objeto, número o `null` → `invalid_form`), un caso válido y uno inválido por campo, metadatos que no son texto (→ `invalid_metadata`), apóstrofo en todas las columnas de texto, recorte a 500 y a 2000 caracteres en `project`, contador de avisos compartido con la landing y paridad con `MasterclassForm.tsx`. |
+| `tests/creamos-juntas.test.mjs` | Formulario de `/creamos-juntas` (hoja "Creamos juntas"): claves → etiquetas en español, campos "Otro", herramientas sensibles según el sí/no, contacto opcional, un caso inválido por campo, apóstrofo anti-fórmula, recorte a 200, aviso por correo con límite compartido y paridad de claves y etiquetas con `lib/creamosJuntas.ts` y `es.json`. |
 
 Las pruebas de paridad leen las reglas del propio código del sitio
 (`components/form/fields.tsx`, `ContactForm.tsx`, `MasterclassForm.tsx`), así

@@ -10,6 +10,7 @@
  * Dos formularios comparten este script, según el campo "form" del body:
  * - sin "form": formulario de contacto de la landing → hoja "Leads".
  * - "masterclass": inscripción de /masterclass → hoja "Masterclass".
+ * - "creamos-juntas": formulario de /creamos-juntas → hoja "Creamos juntas".
  *
  * Instalación: ver integrations/apps-script/README.md.
  */
@@ -17,6 +18,7 @@
 // ── Config ────────────────────────────────────────────────────────────────
 const SHEET_NAME = "Leads";
 const MASTERCLASS_SHEET_NAME = "Masterclass";
+const CREAMOS_JUNTAS_SHEET_NAME = "Creamos juntas";
 // Correo que recibe un aviso por cada lead o inscripción. Vacío = sin aviso.
 const NOTIFY_EMAIL = "hola@somospuentecultural.com";
 // Máximo de correos de aviso por hora; pasado el límite se siguen guardando
@@ -71,6 +73,57 @@ const MASTERCLASS_COLUMNS = [
 ];
 // Claves de GENDERS en MasterclassForm.tsx.
 const GENDERS = ["masculino", "femenino", "no_binario", "prefiero_no_decirlo"];
+// Hoja "Creamos juntas" (CreamosJuntasForm.tsx). El navegador manda claves
+// (lib/creamosJuntas.ts); aquí se guardan como etiquetas en español, que es
+// lo que se lee en la hoja. Mantener las claves sincronizadas con
+// lib/creamosJuntas.ts y las etiquetas con es.json (creamosJuntas.options);
+// una prueba comprueba que coinciden.
+const CREAMOS_JUNTAS_COLUMNS = [
+  "submittedAt",
+  "name",
+  "country",
+  "sector",
+  "sectorOther",
+  "spaces",
+  "spacesOther",
+  "modality",
+  "wantsSensitiveTools",
+  "sensitiveTools",
+  "sensitiveToolsOther",
+  "contact",
+  "language",
+  "consent",
+  "consentAt",
+  "pageUrl",
+  "receivedAt",
+];
+const CJ_COUNTRIES = {
+  argentina: "Argentina", bolivia: "Bolivia", brasil: "Brasil", chile: "Chile", colombia: "Colombia",
+  costa_rica: "Costa Rica", cuba: "Cuba", ecuador: "Ecuador", el_salvador: "El Salvador", espana: "España",
+  guatemala: "Guatemala", honduras: "Honduras", mexico: "México", nicaragua: "Nicaragua", panama: "Panamá",
+  paraguay: "Paraguay", peru: "Perú", portugal: "Portugal", puerto_rico: "Puerto Rico",
+  republica_dominicana: "República Dominicana", uruguay: "Uruguay", venezuela: "Venezuela", otro: "Otro país",
+};
+const CJ_SECTORS = {
+  escenicas: "Artes escénicas", musica: "Música", visuales: "Artes visuales y plásticas",
+  literatura: "Literatura y edición", audiovisual: "Audiovisual y cine", diseno: "Diseño y comunicación",
+  artesania: "Artesanía y saberes tradicionales", patrimonio: "Patrimonio y memoria",
+  gestion: "Gestión cultural", otro: "Otro",
+};
+const CJ_SPACES = {
+  talleres: "Talleres", masterclass: "Masterclass", mentorias: "Mentorías", cursos: "Cursos",
+  asesorias: "Asesorías puntuales", circulos: "Círculos de conversación y comunidad de práctica",
+  laboratorios: "Laboratorios de cocreación", clinicas: "Clínicas de proyecto",
+  networking: "Encuentros de networking y colaboración", residencias: "Residencias o retiros creativos", otro: "Otro",
+};
+const CJ_MODALITIES = { presencial: "Presencial", virtual: "Virtual", mixta: "Mixta", indiferente: "Me da igual" };
+const CJ_SENSITIVE_TOOLS = {
+  meditaciones: "Meditaciones guiadas", escucha: "Ejercicios de escucha corporal", manifestacion: "Manifestación",
+  escritura: "Escritura y diario creativo", respiracion: "Respiración y pausas de descanso",
+  palabra: "Círculos de palabra", paisajes: "Paisajes sonoros y playlists", otro: "Otro",
+};
+// Mismo tope que el maxLength de los campos de texto del formulario.
+const CJ_MAX_TEXT_LENGTH = 200;
 const MAX_FIELD_LENGTH = 500;
 // "Cuéntanos de tu proyecto" es texto largo: mismo tope que el maxLength del
 // textarea en MasterclassForm.tsx.
@@ -151,6 +204,12 @@ const FORMS = {
     columns: MASTERCLASS_COLUMNS,
     validate: validateMasterclass_,
     subject: "Nueva inscripción a la masterclass: ",
+  },
+  "creamos-juntas": {
+    sheetName: CREAMOS_JUNTAS_SHEET_NAME,
+    columns: CREAMOS_JUNTAS_COLUMNS,
+    validate: validateCreamosJuntas_,
+    subject: "Nueva respuesta en Creamos juntas: ",
   },
 };
 
@@ -255,6 +314,105 @@ function validateMasterclass_(d) {
 
   if (d.language !== "es" && d.language !== "pt") return "invalid_language";
   return metadataError_(d);
+}
+
+// Formulario de /creamos-juntas (CreamosJuntasForm.tsx). Mismas reglas que el
+// formulario, nunca más estrictas: obligatorios nombre, país, sector, al menos
+// un espacio, modalidad y consentimiento; los campos "Otro" solo cuando se
+// elige "Otro"; el contacto es opcional (correo o teléfono si viene). Las
+// claves se sustituyen por su etiqueta en español para que la hoja se lea.
+function validateCreamosJuntas_(d) {
+  if (d.consent !== true) return "no_consent";
+
+  const name = requiredText_(d.name);
+  if (name === null) return "invalid_name";
+  d.name = name;
+
+  const country = labelOf_(CJ_COUNTRIES, d.country);
+  if (country === null) return "invalid_country";
+  const sector = labelOf_(CJ_SECTORS, d.sector);
+  if (sector === null) return "invalid_sector";
+  const modality = labelOf_(CJ_MODALITIES, d.modality);
+  if (modality === null) return "invalid_modality";
+
+  // Los textos "Otro" son opcionales para el servidor salvo que se haya
+  // elegido "Otro" (como en el formulario).
+  const sectorOther = optionalText_(d.sectorOther);
+  if (sectorOther === null) return "invalid_sector_other";
+  if (d.sector === "otro" && sectorOther === "") return "invalid_sector_other";
+  d.sectorOther = d.sector === "otro" ? sectorOther : "";
+
+  const spaces = labelsOf_(CJ_SPACES, d.spaces);
+  if (spaces === null || spaces.keys.length === 0) return "invalid_spaces";
+  const spacesOther = optionalText_(d.spacesOther);
+  if (spacesOther === null) return "invalid_spaces_other";
+  const otherSpace = spaces.keys.indexOf("otro") !== -1;
+  if (otherSpace && spacesOther === "") return "invalid_spaces_other";
+  d.spacesOther = otherSpace ? spacesOther : "";
+
+  if (typeof d.wantsSensitiveTools !== "boolean") return "invalid_sensitive";
+  let tools = { keys: [], labels: [] };
+  let toolsOther = "";
+  if (d.wantsSensitiveTools) {
+    tools = labelsOf_(CJ_SENSITIVE_TOOLS, d.sensitiveTools);
+    if (tools === null) return "invalid_sensitive_tools";
+    toolsOther = optionalText_(d.sensitiveToolsOther);
+    if (toolsOther === null) return "invalid_sensitive_tools_other";
+    if (tools.keys.indexOf("otro") !== -1 && toolsOther === "") return "invalid_sensitive_tools_other";
+    if (tools.keys.indexOf("otro") === -1) toolsOther = "";
+  }
+
+  // Contacto opcional: vacío, o un correo, o un teléfono (reglas del cliente).
+  const contact = optionalText_(d.contact);
+  if (contact === null) return "invalid_contact";
+  if (contact !== "") {
+    const digits = contact.replace(/\D/g, "").length;
+    const isPhone = PHONE_CHARS_RE.test(contact) && digits >= PHONE_MIN_DIGITS && digits <= PHONE_MAX_DIGITS;
+    if (!EMAIL_RE.test(contact) && !isPhone) return "invalid_contact";
+  }
+
+  if (d.language !== "es" && d.language !== "pt") return "invalid_language";
+  const meta = metadataError_(d);
+  if (meta) return meta;
+
+  d.country = country;
+  d.sector = sector;
+  d.modality = modality;
+  d.spaces = spaces.labels;
+  d.wantsSensitiveTools = d.wantsSensitiveTools ? "Sí" : "No";
+  d.sensitiveTools = tools.labels;
+  d.sensitiveToolsOther = toolsOther;
+  d.contact = contact;
+  return "";
+}
+
+// Etiqueta de una clave permitida (solo claves propias del objeto), o null.
+function labelOf_(options, key) {
+  if (typeof key !== "string" || !Object.prototype.hasOwnProperty.call(options, key)) return null;
+  return options[key];
+}
+
+// Lista de claves permitidas → { keys, labels } sin repetidos; null si no es
+// una lista o algún elemento no es una clave permitida.
+function labelsOf_(options, list) {
+  if (!Array.isArray(list)) return null;
+  const keys = [];
+  for (let i = 0; i < list.length; i++) {
+    if (labelOf_(options, list[i]) === null) return null;
+    if (keys.indexOf(list[i]) === -1) keys.push(list[i]);
+  }
+  return {
+    keys: keys,
+    labels: keys.map(function (k) { return options[k]; }),
+  };
+}
+
+// Texto opcional: "" si falta, recortado y con el tope del formulario; null
+// si no es texto.
+function optionalText_(value) {
+  if (value === undefined || value === null) return "";
+  if (typeof value !== "string") return null;
+  return value.trim().slice(0, CJ_MAX_TEXT_LENGTH);
 }
 
 // consentAt, pageUrl y submittedAt los pone el navegador (siempre texto).

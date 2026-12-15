@@ -9,6 +9,13 @@
 // it must be set in the build environment (see .github/workflows/deploy.yml).
 
 import type { CountryCode } from "@/lib/countries";
+import type {
+  CountryKey,
+  ModalityKey,
+  SectorKey,
+  SensitiveToolKey,
+  SpaceKey,
+} from "@/lib/creamosJuntas";
 import type { Language } from "@/lib/i18n/LanguageContext";
 
 export type ProjectTypeKey =
@@ -65,6 +72,30 @@ export type MasterclassPayload = {
   submittedAt: string;
 };
 
+/** /creamos-juntas form. Only name, country, sector, spaces, modality and consent are required. */
+export type CreamosJuntasPayload = {
+  name: string;
+  country: CountryKey;
+  sector: SectorKey;
+  /** Only when sector is "otro". */
+  sectorOther: string;
+  spaces: SpaceKey[];
+  /** Only when spaces includes "otro". */
+  spacesOther: string;
+  modality: ModalityKey;
+  wantsSensitiveTools: boolean;
+  /** Only when wantsSensitiveTools is true. */
+  sensitiveTools: SensitiveToolKey[];
+  sensitiveToolsOther: string;
+  /** Optional: an email or a phone/WhatsApp, as typed. */
+  contact: string;
+  language: Language;
+  consent: true;
+  consentAt: string;
+  pageUrl: string;
+  submittedAt: string;
+};
+
 export type SubmitLeadResult = { ok: true } | { ok: false };
 
 const ENDPOINT = process.env.NEXT_PUBLIC_LEADS_ENDPOINT;
@@ -79,6 +110,11 @@ export function submitLead(payload: LeadPayload): Promise<SubmitLeadResult> {
 // "Masterclass" sheet (integrations/apps-script/Code.gs).
 export function submitMasterclass(payload: MasterclassPayload): Promise<SubmitLeadResult> {
   return post({ form: "masterclass", ...payload });
+}
+
+// Same Apps Script; "form" routes the row to the "Creamos juntas" sheet.
+export function submitCreamosJuntas(payload: CreamosJuntasPayload): Promise<SubmitLeadResult> {
+  return post({ form: "creamos-juntas", ...payload });
 }
 
 async function post(payload: object): Promise<SubmitLeadResult> {

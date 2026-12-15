@@ -3,7 +3,8 @@
     "home": { "title": "La Emperatriz: mentoría cultural para creadoras | Puente", "description": "Mentoría individual de 4 meses para creadoras culturales: un proceso vivo, con sensibilidad, gozo y estrategia para tu proyecto cultural. Con Puente." },
     "condiciones": { "title": "Condiciones de compra | La Emperatriz", "description": "Condiciones de compra de La Emperatriz, la mentoría individual de Puente: pago, desistimiento y garantía. Léelas antes de invertir." },
     "privacidad": { "title": "Política de privacidad | La Emperatriz", "description": "Qué datos personales trata Puente, para qué, durante cuánto tiempo y cómo ejercer tus derechos. Aplica a los formularios de La Emperatriz." },
-    "avisoLegal": { "title": "Aviso legal | La Emperatriz", "description": "Quién es la titular de la web de La Emperatriz y cuáles son las condiciones de uso del sitio." }
+    "avisoLegal": { "title": "Aviso legal | La Emperatriz", "description": "Quién es la titular de la web de La Emperatriz y cuáles son las condiciones de uso del sitio." },
+    "creamosJuntas": { "title": "Creamos juntas 2027: espacios para creadoras | Puente", "description": "Cuéntanos qué talleres, mentorías, círculos y comunidad te gustaría encontrar en Puente en 2027. Un formulario breve para creadoras culturales." }
   },
   "header": { "logoAlt": "Puente — Consultora cultural", "skipToContent": "Saltar al contenido", "languageLabel": "Idioma", "cta": "Comenzar mi proceso" },
   "hero": {
@@ -279,6 +280,160 @@
       "title": "Ya casi estamos",
       "body": "Tu inscripción quedó registrada, {name}. Último paso: únete a nuestra comunidad de WhatsApp, en la que compartiremos toda la información de la masterclass.",
       "cta": "Unirme a la comunidad",
+      "newTab": "se abre en una pestaña nueva",
+      "note": "WhatsApp se abre en una pestaña nueva."
+    }
+  },
+  "creamosJuntas": {
+    "badge": "Creamos juntas",
+    "title": [
+      "Creamos juntas",
+      "este 2027"
+    ],
+    "subtitle": "Cuéntanos qué espacios te gustaría encontrar en Puente para crear, aprender y sostenerte en tu proyecto cultural. Tus respuestas nos ayudan a diseñarlos contigo.",
+    "steps": {
+      "label": "Progreso",
+      "data": "Tus respuestas",
+      "thanks": "Gracias",
+      "done": "completado"
+    },
+    "languageLabel": "Idioma de la página",
+    "formTitle": "Cuéntanos qué te gustaría encontrar",
+    "formSubtitle": "Los campos marcados con asterisco son obligatorios.",
+    "required": "obligatorio",
+    "fields": {
+      "name": {
+        "label": "Nombre",
+        "placeholder": "¿Cómo te llamas?"
+      },
+      "country": {
+        "label": "País",
+        "placeholder": "Selecciona tu país"
+      },
+      "sector": {
+        "label": "Sector en el que trabajas",
+        "placeholder": "Selecciona tu sector"
+      },
+      "sectorOther": {
+        "label": "¿Cuál es tu sector?",
+        "placeholder": "Cuéntanos cuál"
+      },
+      "spaces": {
+        "label": "Espacios que te gustaría encontrar",
+        "hint": "Elige todos los que quieras."
+      },
+      "spacesOther": {
+        "label": "¿Qué otro espacio te gustaría?",
+        "placeholder": "Cuéntanos cuál"
+      },
+      "modality": {
+        "label": "Modalidad",
+        "placeholder": "Selecciona una opción"
+      },
+      "sensitive": {
+        "label": "¿Te gustaría encontrar contenido o herramientas sensibles que te ayuden a sostenerte en tu proyecto creativo?",
+        "yes": "Sí",
+        "no": "No"
+      },
+      "sensitiveWhich": {
+        "label": "¿Cuáles?",
+        "hint": "Elige todos los que quieras."
+      },
+      "sensitiveOther": {
+        "label": "¿Qué otra herramienta te gustaría?",
+        "placeholder": "Cuéntanos cuál"
+      },
+      "contact": {
+        "label": "Correo o WhatsApp (opcional)",
+        "placeholder": "tucorreo@ejemplo.com o +34 600 000 000",
+        "hint": "Solo si quieres que podamos escribirte sobre estos espacios."
+      }
+    },
+    "options": {
+      "countries": {
+        "argentina": "Argentina",
+        "bolivia": "Bolivia",
+        "brasil": "Brasil",
+        "chile": "Chile",
+        "colombia": "Colombia",
+        "costa_rica": "Costa Rica",
+        "cuba": "Cuba",
+        "ecuador": "Ecuador",
+        "el_salvador": "El Salvador",
+        "espana": "España",
+        "guatemala": "Guatemala",
+        "honduras": "Honduras",
+        "mexico": "México",
+        "nicaragua": "Nicaragua",
+        "panama": "Panamá",
+        "paraguay": "Paraguay",
+        "peru": "Perú",
+        "portugal": "Portugal",
+        "puerto_rico": "Puerto Rico",
+        "republica_dominicana": "República Dominicana",
+        "uruguay": "Uruguay",
+        "venezuela": "Venezuela",
+        "otro": "Otro país"
+      },
+      "sectors": {
+        "escenicas": "Artes escénicas",
+        "musica": "Música",
+        "visuales": "Artes visuales y plásticas",
+        "literatura": "Literatura y edición",
+        "audiovisual": "Audiovisual y cine",
+        "diseno": "Diseño y comunicación",
+        "artesania": "Artesanía y saberes tradicionales",
+        "patrimonio": "Patrimonio y memoria",
+        "gestion": "Gestión cultural",
+        "otro": "Otro"
+      },
+      "spaces": {
+        "talleres": "Talleres",
+        "masterclass": "Masterclass",
+        "mentorias": "Mentorías",
+        "cursos": "Cursos",
+        "asesorias": "Asesorías puntuales",
+        "circulos": "Círculos de conversación y comunidad de práctica",
+        "laboratorios": "Laboratorios de cocreación",
+        "clinicas": "Clínicas de proyecto",
+        "networking": "Encuentros de networking y colaboración",
+        "residencias": "Residencias o retiros creativos",
+        "otro": "Otro"
+      },
+      "modalities": {
+        "presencial": "Presencial",
+        "virtual": "Virtual",
+        "mixta": "Mixta",
+        "indiferente": "Me da igual"
+      },
+      "sensitive": {
+        "meditaciones": "Meditaciones guiadas",
+        "escucha": "Ejercicios de escucha corporal",
+        "manifestacion": "Manifestación",
+        "escritura": "Escritura y diario creativo",
+        "respiracion": "Respiración y pausas de descanso",
+        "palabra": "Círculos de palabra",
+        "paisajes": "Paisajes sonoros y playlists",
+        "otro": "Otro"
+      }
+    },
+    "errors": {
+      "contact": "Escribe un correo o un teléfono válido, con prefijo (ej. +34), o deja el campo vacío."
+    },
+    "consent": "Acepto que Puente trate mis datos para conocer qué espacios te interesan y, si dejas un contacto, para escribirte sobre ellos.",
+    "privacySummary": "Responsable: Daniela Betancourt Morales (Puente). Usamos tus respuestas para diseñar los espacios de Puente en 2027. Puedes ejercer tus derechos en hola@somospuentecultural.com.",
+    "privacyMore": "Más información sobre privacidad",
+    "privacyNotice": "Responsable: Daniela Betancourt Morales (Puente Consultora Cultural). Finalidad: conocer qué espacios y herramientas te interesan para diseñar la oferta de Puente y, si dejas un correo o WhatsApp, escribirte sobre ellos. Base legal: tu consentimiento. Conservación: hasta 12 meses desde el último contacto. Destinatarios: Google, que almacena las respuestas; no cedemos tus datos a terceros salvo obligación legal. Derechos: acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo a hola@somospuentecultural.com. Puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).",
+    "submit": "Enviar mis respuestas",
+    "sending": "Enviando…",
+    "thanks": {
+      "title": "Gracias, {name}",
+      "body": "Tus respuestas ya están con nosotras. Mira este video y descubre tu regalo.",
+      "videoTitle": "Video de bienvenida de Creamos juntas",
+      "videoPlaceholder": "El video estará aquí muy pronto.",
+      "giftTitle": "Tu regalo",
+      "giftBody": "Aquí irá la descripción de tu regalo. Texto provisional.",
+      "cta": "Unirme a la comunidad de WhatsApp",
       "newTab": "se abre en una pestaña nueva",
       "note": "WhatsApp se abre en una pestaña nueva."
     }

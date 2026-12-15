@@ -18,7 +18,7 @@ Este repositorio puede ser público: no añadas aquí claves, contraseñas ni UR
 - Landing de venta de **La Emperatriz** (PT: **A Imperatriz**), mentoría individual de 4 meses de **Puente Consultora Cultural** para creadoras culturales iberoamericanas.
 - Producción: https://laemperatriz-somospuentecultural.com (GitHub Pages con dominio propio).
 - Repositorio: `falyriamlab/La-emperatriz`.
-- Páginas: `/` (landing), `/masterclass` (creada por Juan Pablo, `noindex`), `/condiciones`, `/privacidad`, `/aviso-legal`.
+- Páginas: `/` (landing), `/masterclass` (creada por Juan Pablo, `noindex`), `/condiciones`, `/privacidad`, `/aviso-legal`, `/creamos-juntas` (formulario "Creamos juntas este 2027", `noindex`, sin enlazar y fuera del sitemap).
 
 ### Personas
 - **Daniela Betancourt**: fundadora y CEO de Puente. Decide producto, precios y textos legales. Correo público: hola@somospuentecultural.com.
@@ -36,6 +36,7 @@ Este repositorio puede ser público: no añadas aquí claves, contraseñas ni UR
 - **Formularios**:
   - `ContactForm` vive en un modal (`ContactModal`). Todos los enlaces "Agendar sesión semilla" abren el modal en modo semilla; tras enviar aparece el botón "Elegir día y hora" al calendario de Google. Sin JavaScript, con `no-hydrate` o sin endpoint, el enlace va directo al calendario.
   - `MasterclassForm` en `/masterclass` (pasos con indicador y comunidad abierta de WhatsApp).
+  - `CreamosJuntasForm` en `/creamos-juntas` (sin header, con footer; el selector de idioma va dentro de la tarjeta). Opciones en `lib/creamosJuntas.ts` (claves; las etiquetas, en los diccionarios). Envío en `submitCreamosJuntas` (`lib/leads.ts`, `"form": "creamos-juntas"`) a la pestaña "Creamos juntas" de la misma hoja; el script guarda etiquetas en español. Video y regalo son provisionales (`CREAMOS_JUNTAS_VIDEO_URL` vacío).
   - Envío en `lib/leads.ts` hacia un Google Apps Script, como `text/plain` (Apps Script no responde al preflight CORS).
   - `lib/features.ts`: `FORMS_READY = isDev || endpoint`.
   - Avisos de privacidad por capas (`PrivacyInfo` en `components/form/fields.tsx`): línea corta visible y texto completo en `<details>`.
@@ -101,7 +102,7 @@ Hooks en `.claude/settings.json` (se ejecutan siempre):
 - **Credenciales**: 9 años de experiencia; Puente forma parte de Madrid Emprende, donde Daniela es mentora. No se menciona "Colombia nos une".
 - **Testimonios**: 5, en carrusel. No afirmes que hay permiso escrito de sus autoras: no está confirmado.
 
-## Pendientes (actualizado al 30/11/2026)
+## Pendientes (actualizado al 15/12/2026)
 
 1. Vista previa al compartir: Val diseña `og-emperatriz.png` y `og-masterclass.png` (1200×630, menos de 300 KB, sin fechas) para `public/og/`. Después: metadatos Open Graph y Twitter, `canonical` y `theme-color`.
 2. Analítica: decide Daniela. Si se añade, hay que actualizar la política de privacidad (hoy dice que no hay analítica).
@@ -110,3 +111,4 @@ Hooks en `.claude/settings.json` (se ejecutan siempre):
 5. Opcional: en `/masterclass`, el país es texto libre; para contar por país convendría una lista como en el formulario de contacto.
 
 Actualiza esta lista cuando cierres o descubras tareas, en el mismo Pull Request del cambio.
+6. `/creamos-juntas` (rama `feat/creamos-juntas`): (a) Daniela aprueba los textos (titular, introducción, consentimiento, aviso de privacidad y "Tu regalo") y la revisión del portugués por una persona nativa ("Criamos juntas em 2027", "Oficinas", "Rodas de fala", "Tanto faz"); (b) política de privacidad: falta mencionar este formulario (país, sector, intereses y contacto opcional); (c) Val pega el `Code.gs` nuevo en Apps Script y publica una versión (*Implementar → Gestionar implementaciones → lápiz → Nueva versión*); hasta entonces el envío falla; decidir qué hacer con el video, el regalo y la medición del evento; (d) cuando esté listo para el público: quitar `noindex`, añadirla al sitemap y enlazarla.
