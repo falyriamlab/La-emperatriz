@@ -1,6 +1,6 @@
 # Política de privacidade — Puente
 
-Última atualização: 5 de novembro de 2026.
+Última atualização: 15 de dezembro de 2026.
 
 Esta política explica quais dados pessoais a Puente trata, para quê, por quanto tempo e como exercer os seus direitos.
 
@@ -20,6 +20,7 @@ Para qualquer dúvida sobre os seus dados, escreva para hola@somospuentecultural
 | Formulário de contato e de sessão semente | Nome, e-mail, telefone, país, tipo de projeto e faixa de investimento | Responder à sua consulta, entrar em contato sobre A Imperatriz e preparar a sessão semente | O seu consentimento | Até 12 meses desde o último contato |
 | Reserva da sessão semente na agenda | Nome, e-mail e a data escolhida | Agendar a sessão | O seu pedido de uma sessão antes de contratar | Até 12 meses desde a sessão |
 | Inscrição na masterclass | Nome, e-mail, telefone, país, gênero, setor e projeto | Gerenciar a sua inscrição e enviar informações; gênero e setor, para elaborar métricas e ter uma aproximação da sua relação com o seu projeto | O seu consentimento | Até 12 meses desde o último contato |
+| Formulário «Criamos juntas» | Nome, país, setor, espaços e modalidade de interesse, se você tem interesse em conteúdos ou ferramentas sensíveis e, se deixar, e-mail ou WhatsApp | Conhecer quais espaços e ferramentas interessam a você para desenhar a oferta da Puente e, se deixar um contato, escrever sobre eles | O seu consentimento | Até 12 meses desde o último contato |
 | Contratação de A Imperatriz | Dados de contato e de faturamento, e resumos das sessões | Prestar o serviço e faturá-lo | O contrato; o faturamento, uma obrigação legal | Enquanto durar o serviço; as faturas, pelo prazo exigido pela legislação fiscal e comercial |
 | Gravações das sessões | Imagem e voz | Entregar a gravação a você | O seu consentimento | 1 ano (item 3) |
 | Pausa por força maior | O comprovante que você enviar | Avaliar a pausa | O seu consentimento | Até a pausa ser resolvida; depois é apagado |
@@ -34,7 +35,7 @@ Só gravamos se você der o seu consentimento antes da sessão, e você pode ret
 - Ficam disponíveis durante 1 ano e depois são apagadas. Você pode pedir que sejam apagadas antes.
 - Se você não der o seu consentimento, a sessão não é gravada e você recebe apenas o resumo escrito, pelo mesmo preço.
 
-## 4. Comunidade de WhatsApp da masterclass
+## 4. Comunidade do WhatsApp
 
 Entrar na comunidade é opcional. Ao entrar, o seu nome e o seu número ficam visíveis para os demais membros, e o WhatsApp (Meta) trata os seus dados segundo as suas próprias condições. Você pode sair da comunidade quando quiser.
 
