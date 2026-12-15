@@ -112,19 +112,9 @@ export function submitMasterclass(payload: MasterclassPayload): Promise<SubmitLe
   return post({ form: "masterclass", ...payload });
 }
 
-// TODO (step 2): connect to the Apps Script ("form": "creamos-juntas", new
-// sheet + validation in Code.gs). Until then nothing leaves the browser: in
-// development it logs the payload and simulates success; in production it
-// reports an error on purpose, so a visitor's answers are never silently
-// lost (the page is noindex and not linked from anywhere).
-export async function submitCreamosJuntas(payload: CreamosJuntasPayload): Promise<SubmitLeadResult> {
-  if (process.env.NODE_ENV === "development") {
-    console.info("[creamos-juntas] dev payload (not sent):", payload);
-    await new Promise((resolve) => setTimeout(resolve, DEV_FAKE_DELAY_MS));
-    return { ok: true };
-  }
-  console.error("[creamos-juntas] endpoint not connected yet; answers not sent.");
-  return { ok: false };
+// Same Apps Script; "form" routes the row to the "Creamos juntas" sheet.
+export function submitCreamosJuntas(payload: CreamosJuntasPayload): Promise<SubmitLeadResult> {
+  return post({ form: "creamos-juntas", ...payload });
 }
 
 async function post(payload: object): Promise<SubmitLeadResult> {
