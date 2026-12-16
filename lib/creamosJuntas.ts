@@ -24,6 +24,12 @@ export const TOPICS = [
   "puesta_en_marcha", "otro",
 ] as const;
 
+export const AGES = ["25_35", "36_45", "46_55", "otro"] as const;
+
+export const GENDERS = ["femenino", "masculino", "no_binario", "prefiero_no_decirlo"] as const;
+
+export const BUDGETS = ["menos_50", "50_100", "100_200", "mas_200"] as const;
+
 export const MODALITIES = ["presencial", "virtual", "mixta", "indiferente"] as const;
 
 export const SENSITIVE_TOOLS = [
@@ -35,11 +41,13 @@ export type CountryKey = (typeof COUNTRIES)[number];
 export type SectorKey = (typeof SECTORS)[number];
 export type SpaceKey = (typeof SPACES)[number];
 export type TopicKey = (typeof TOPICS)[number];
+export type AgeKey = (typeof AGES)[number];
+export type GenderKey = (typeof GENDERS)[number];
+export type BudgetKey = (typeof BUDGETS)[number];
 export type ModalityKey = (typeof MODALITIES)[number];
 export type SensitiveToolKey = (typeof SENSITIVE_TOOLS)[number];
 
 /** Placeholders until the final assets exist. An empty video URL shows a notice instead of an iframe. */
 export const CREAMOS_JUNTAS_VIDEO_URL = "";
-// Same community as /masterclass (confirmed).
-export const WHATSAPP_COMMUNITY_LINK =
-  "https://chat.whatsapp.com/IeIknGwPnWvIMaRxUNDhLz?s=cl&p=a&iam=2";
+// Community of /creamos-juntas (its own, different from /masterclass).
+export const WHATSAPP_COMMUNITY_LINK = "https://chat.whatsapp.com/H4bXofG02KwFhyqw6oxql2";

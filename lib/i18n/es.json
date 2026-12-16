@@ -4,7 +4,7 @@
     "condiciones": { "title": "Condiciones de compra | La Emperatriz", "description": "Condiciones de compra de La Emperatriz, la mentoría individual de Puente: pago, desistimiento y garantía. Léelas antes de invertir." },
     "privacidad": { "title": "Política de privacidad | La Emperatriz", "description": "Qué datos personales trata Puente, para qué, durante cuánto tiempo y cómo ejercer tus derechos. Aplica a los formularios de La Emperatriz." },
     "avisoLegal": { "title": "Aviso legal | La Emperatriz", "description": "Quién es la titular de la web de La Emperatriz y cuáles son las condiciones de uso del sitio." },
-    "creamosJuntas": { "title": "Creamos juntas 2027: espacios para creadoras | Puente", "description": "Cuéntanos qué talleres, mentorías, círculos y comunidad te gustaría encontrar en Puente en 2027. Un formulario breve para creadoras culturales." }
+    "creamosJuntas": { "title": "Creemos juntas 2027: espacios para creadoras | Puente", "description": "Cuéntanos qué talleres, mentorías, círculos y comunidad te gustaría encontrar en Puente en 2027. Un formulario breve para creadoras culturales." }
   },
   "header": { "logoAlt": "Puente — Consultora cultural", "skipToContent": "Saltar al contenido", "languageLabel": "Idioma", "cta": "Comenzar mi proceso" },
   "hero": {
@@ -285,9 +285,9 @@
     }
   },
   "creamosJuntas": {
-    "badge": "Creamos juntas",
+    "badge": "Creemos juntas",
     "title": [
-      "Creamos juntas",
+      "Creemos juntas",
       "este 2027"
     ],
     "subtitle": "Cuéntanos qué espacios te gustaría encontrar en Puente para crear, aprender y sostenerte en tu proyecto cultural. Tus respuestas nos ayudan a diseñarlos contigo.",
@@ -306,9 +306,26 @@
         "label": "Nombre",
         "placeholder": "¿Cómo te llamas?"
       },
+      "email": {
+        "label": "Correo electrónico",
+        "placeholder": "tucorreo@ejemplo.com"
+      },
+      "phone": {
+        "label": "Teléfono o WhatsApp",
+        "placeholder": "+34 600 000 000",
+        "hint": "Incluye el prefijo de tu país."
+      },
       "country": {
-        "label": "País",
+        "label": "País de residencia",
         "placeholder": "Selecciona tu país"
+      },
+      "age": {
+        "label": "Edad",
+        "placeholder": "Selecciona tu rango de edad"
+      },
+      "gender": {
+        "label": "Género con el que te identificas",
+        "placeholder": "Selecciona una opción"
       },
       "sector": {
         "label": "Sector en el que trabajas",
@@ -338,6 +355,10 @@
         "label": "Modalidad",
         "placeholder": "Selecciona una opción"
       },
+      "budget": {
+        "label": "¿Cuánto podrías invertir mensualmente?",
+        "placeholder": "Selecciona un rango"
+      },
       "sensitive": {
         "label": "¿Te gustaría encontrar contenido o herramientas sensibles que te ayuden a sostenerte en tu proyecto creativo?",
         "yes": "Sí",
@@ -350,11 +371,6 @@
       "sensitiveOther": {
         "label": "¿Qué otra herramienta te gustaría?",
         "placeholder": "Cuéntanos cuál"
-      },
-      "contact": {
-        "label": "Correo o WhatsApp (opcional)",
-        "placeholder": "tucorreo@ejemplo.com o +34 600 000 000",
-        "hint": "Solo si quieres que podamos escribirte sobre estos espacios."
       }
     },
     "options": {
@@ -417,11 +433,29 @@
         "puesta_en_marcha": "Puesta en marcha",
         "otro": "Otra"
       },
+      "ages": {
+        "25_35": "25 - 35",
+        "36_45": "36 - 45",
+        "46_55": "46 - 55",
+        "otro": "Otro"
+      },
+      "genders": {
+        "femenino": "Femenino",
+        "masculino": "Masculino",
+        "no_binario": "No binario",
+        "prefiero_no_decirlo": "Prefiero no decirlo"
+      },
+      "budgets": {
+        "menos_50": "Menos de 50 €",
+        "50_100": "Entre 50 € y 100 €",
+        "100_200": "Entre 100 € y 200 €",
+        "mas_200": "Más de 200 €"
+      },
       "modalities": {
         "presencial": "Presencial",
         "virtual": "Virtual",
         "mixta": "Mixta",
-        "indiferente": "Me da igual"
+        "indiferente": "Cualquiera"
       },
       "sensitive": {
         "meditaciones": "Meditaciones guiadas",
@@ -434,19 +468,16 @@
         "otro": "Otro"
       }
     },
-    "errors": {
-      "contact": "Escribe un correo o un teléfono válido, con prefijo (ej. +34), o deja el campo vacío."
-    },
-    "consent": "Acepto que Puente trate mis datos para conocer qué espacios te interesan y, si dejas un contacto, para escribirte sobre ellos.",
+    "consent": "Acepto que Puente trate mis datos para conocer qué espacios te interesan y para escribirte sobre ellos.",
     "privacySummary": "Responsable: Daniela Betancourt Morales (Puente). Usamos tus respuestas para diseñar los espacios de Puente en 2027. Puedes ejercer tus derechos en hola@somospuentecultural.com.",
     "privacyMore": "Más información sobre privacidad",
-    "privacyNotice": "Responsable: Daniela Betancourt Morales (Puente Consultora Cultural). Finalidad: conocer qué espacios y herramientas te interesan para diseñar la oferta de Puente y, si dejas un correo o WhatsApp, escribirte sobre ellos. Base legal: tu consentimiento. Conservación: hasta 12 meses desde el último contacto. Destinatarios: Google, que almacena las respuestas; no cedemos tus datos a terceros salvo obligación legal. Derechos: acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo a hola@somospuentecultural.com. Puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).",
+    "privacyNotice": "Responsable: Daniela Betancourt Morales (Puente Consultora Cultural). Finalidad: conocer qué espacios y herramientas te interesan, y tu perfil (edad, género e inversión mensual aproximada) para diseñar la oferta de Puente, y escribirte sobre ellos por correo o WhatsApp. Base legal: tu consentimiento. Conservación: hasta 12 meses desde el último contacto. Destinatarios: Google, que almacena las respuestas; no cedemos tus datos a terceros salvo obligación legal. Derechos: acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo a hola@somospuentecultural.com. Puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).",
     "submit": "Enviar mis respuestas",
     "sending": "Enviando…",
     "thanks": {
       "title": "Gracias, {name}",
       "body": "Tus respuestas ya están con nosotras. Mira este video y descubre tu regalo.",
-      "videoTitle": "Video de bienvenida de Creamos juntas",
+      "videoTitle": "Video de bienvenida de Creemos juntas",
       "videoPlaceholder": "El video estará aquí muy pronto.",
       "giftTitle": "Tu regalo",
       "giftBody": "Aquí irá la descripción de tu regalo. Texto provisional.",

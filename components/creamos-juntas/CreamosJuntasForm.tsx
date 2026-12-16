@@ -18,15 +18,21 @@ import {
 import { ChevronDown } from "@/components/icons/ChevronDown";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import {
+  AGES,
+  BUDGETS,
   COUNTRIES,
   CREAMOS_JUNTAS_VIDEO_URL,
+  GENDERS,
   MODALITIES,
   SECTORS,
   SENSITIVE_TOOLS,
   SPACES,
   TOPICS,
   WHATSAPP_COMMUNITY_LINK,
+  type AgeKey,
+  type BudgetKey,
   type CountryKey,
+  type GenderKey,
   type ModalityKey,
   type SectorKey,
   type SensitiveToolKey,
@@ -41,7 +47,11 @@ const TEXT_MAX_LENGTH = 200;
 
 type Values = {
   name: string;
+  email: string;
+  phone: string;
   country: CountryKey | "";
+  age: AgeKey | "";
+  gender: GenderKey | "";
   sector: SectorKey | "";
   sectorOther: string;
   spaces: SpaceKey[];
@@ -49,22 +59,26 @@ type Values = {
   topics: TopicKey[];
   topicsOther: string;
   modality: ModalityKey | "";
+  budget: BudgetKey | "";
   sensitive: "si" | "no" | "";
   sensitiveTools: SensitiveToolKey[];
   sensitiveToolsOther: string;
-  contact: string;
   consent: boolean;
 };
 
 type Field = keyof Values;
 // Stored as dictionary keys so switching ES↔PT re-translates messages on screen.
-type ErrorKey = "required" | "choose" | "chooseAtLeastOne" | "contact" | "consent";
+type ErrorKey = "required" | "choose" | "chooseAtLeastOne" | "email" | "phone" | "consent";
 type Errors = Partial<Record<Field, ErrorKey>>;
 type Status = "idle" | "sending" | "error";
 
 const INITIAL_VALUES: Values = {
   name: "",
+  email: "",
+  phone: "",
   country: "",
+  age: "",
+  gender: "",
   sector: "",
   sectorOther: "",
   spaces: [],
@@ -72,17 +86,21 @@ const INITIAL_VALUES: Values = {
   topics: [],
   topicsOther: "",
   modality: "",
+  budget: "",
   sensitive: "",
   sensitiveTools: [],
   sensitiveToolsOther: "",
-  contact: "",
   consent: false,
 };
 
 // DOM order — the first invalid one in this list receives focus on submit.
 const FIELD_ORDER: Field[] = [
   "name",
+  "email",
+  "phone",
   "country",
+  "age",
+  "gender",
   "sector",
   "sectorOther",
   "spaces",
@@ -91,7 +109,6 @@ const FIELD_ORDER: Field[] = [
   "modality",
   "sensitive",
   "sensitiveToolsOther",
-  "contact",
   "consent",
 ];
 
@@ -99,7 +116,15 @@ function validate(field: Field, v: Values): ErrorKey | undefined {
   switch (field) {
     case "name":
       return v.name.trim() ? undefined : "required";
+    case "email":
+      if (!v.email.trim()) return "required";
+      return EMAIL_RE.test(v.email.trim()) ? undefined : "email";
+    case "phone":
+      if (!v.phone.trim()) return "required";
+      return isValidPhone(v.phone.trim()) ? undefined : "phone";
     case "country":
+    case "age":
+    case "gender":
     case "sector":
     case "modality":
     case "sensitive":
@@ -116,11 +141,6 @@ function validate(field: Field, v: Values): ErrorKey | undefined {
       return v.sensitive === "si" && v.sensitiveTools.includes("otro") && !v.sensitiveToolsOther.trim()
         ? "required"
         : undefined;
-    case "contact": {
-      // Optional: empty is fine; if filled it must be an email or a phone.
-      const value = v.contact.trim();
-      return !value || EMAIL_RE.test(value) || isValidPhone(value) ? undefined : "contact";
-    }
     case "consent":
       return v.consent ? undefined : "consent";
     default:
@@ -182,7 +202,7 @@ export function CreamosJuntasForm() {
   const hasErrors = FIELD_ORDER.some((field) => errors[field]);
 
   function errorText(key: ErrorKey) {
-    return key === "contact" ? m.errors.contact : errorCopy[key];
+    return errorCopy[key];
   }
 
   function setFieldError(field: Field, nextValues: Values) {
@@ -240,7 +260,11 @@ export function CreamosJuntasForm() {
     const wantsTools = values.sensitive === "si";
     const result = await submitCreamosJuntas({
       name: values.name.trim(),
+      email: values.email.trim(),
+      phone: values.phone.trim(),
       country: values.country as CountryKey,
+      age: values.age as AgeKey,
+      gender: values.gender as GenderKey,
       sector: values.sector as SectorKey,
       sectorOther: values.sector === "otro" ? values.sectorOther.trim() : "",
       spaces: values.spaces,
@@ -248,11 +272,11 @@ export function CreamosJuntasForm() {
       topics: values.topics,
       topicsOther: values.topics.includes("otro") ? values.topicsOther.trim() : "",
       modality: values.modality as ModalityKey,
+      budget: values.budget,
       wantsSensitiveTools: wantsTools,
       sensitiveTools: wantsTools ? values.sensitiveTools : [],
       sensitiveToolsOther:
         wantsTools && values.sensitiveTools.includes("otro") ? values.sensitiveToolsOther.trim() : "",
-      contact: values.contact.trim(),
       language,
       consent: true,
       consentAt: consentAt ?? now,
@@ -296,7 +320,7 @@ export function CreamosJuntasForm() {
   }
 
   function renderTextInput(
-    field: "name" | "contact" | "sectorOther" | "spacesOther" | "topicsOther" | "sensitiveToolsOther",
+    field: "name" | "email" | "phone" | "sectorOther" | "spacesOther" | "topicsOther" | "sensitiveToolsOther",
     copy: { label: string; placeholder: string; hint?: string },
     options: { required: boolean; type?: "text"; autoComplete?: string; inputMode?: "email" | "tel" | "text" },
   ) {
@@ -332,25 +356,26 @@ export function CreamosJuntasForm() {
   }
 
   function renderSelect<K extends string>(
-    field: "country" | "sector" | "modality",
+    field: "country" | "age" | "gender" | "sector" | "modality" | "budget",
     copy: { label: string; placeholder: string },
     keys: readonly K[],
     labels: Record<string, string>,
     autoComplete?: string,
+    required = true,
   ) {
     const value = values[field];
     return (
       <div>
         <label htmlFor={id(field)} className={LABEL_CLASS}>
           {copy.label}
-          {requiredMark()}
+          {required && requiredMark()}
         </label>
         <div className="relative mt-2">
           <select
             ref={(el) => {
               fieldRefs.current[field] = el;
             }}
-            {...fieldProps(field, true)}
+            {...fieldProps(field, required)}
             autoComplete={autoComplete}
             value={value}
             onChange={(e) => update(field, e.target.value as Values[typeof field])}
@@ -621,7 +646,11 @@ export function CreamosJuntasForm() {
 
               <div className="mt-8 grid gap-6">
                 {renderTextInput("name", m.fields.name, { required: true, autoComplete: "name" })}
+                {renderTextInput("email", m.fields.email, { required: true, autoComplete: "email", inputMode: "email" })}
+                {renderTextInput("phone", m.fields.phone, { required: true, autoComplete: "tel", inputMode: "tel" })}
                 {renderSelect("country", m.fields.country, COUNTRIES, m.options.countries, "country-name")}
+                {renderSelect("age", m.fields.age, AGES, m.options.ages)}
+                {renderSelect("gender", m.fields.gender, GENDERS, m.options.genders)}
                 {renderSelect("sector", m.fields.sector, SECTORS, m.options.sectors)}
                 {values.sector === "otro" &&
                   renderTextInput("sectorOther", m.fields.sectorOther, { required: true })}
@@ -644,6 +673,7 @@ export function CreamosJuntasForm() {
                   false,
                 )}
                 {renderSelect("modality", m.fields.modality, MODALITIES, m.options.modalities)}
+                {renderSelect("budget", m.fields.budget, BUDGETS, m.options.budgets, undefined, false)}
                 {renderSensitiveField()}
                 {values.sensitive === "si" &&
                   renderCheckGroup(
@@ -655,7 +685,6 @@ export function CreamosJuntasForm() {
                     m.options.sensitive,
                     false,
                   )}
-                {renderTextInput("contact", m.fields.contact, { required: false, autoComplete: "email" })}
 
                 <div>
                   <label className="flex min-h-11 cursor-pointer items-start gap-3">
