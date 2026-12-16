@@ -1,6 +1,6 @@
 # Política de privacidade — Puente
 
-Última atualização: 15 de dezembro de 2026.
+Última atualização: 16 de dezembro de 2026.
 
 Esta política explica quais dados pessoais a Puente trata, para quê, por quanto tempo e como exercer os seus direitos.
 
@@ -20,7 +20,7 @@ Para qualquer dúvida sobre os seus dados, escreva para hola@somospuentecultural
 | Formulário de contato e de sessão semente | Nome, e-mail, telefone, país, tipo de projeto e faixa de investimento | Responder à sua consulta, entrar em contato sobre A Imperatriz e preparar a sessão semente | O seu consentimento | Até 12 meses desde o último contato |
 | Reserva da sessão semente na agenda | Nome, e-mail e a data escolhida | Agendar a sessão | O seu pedido de uma sessão antes de contratar | Até 12 meses desde a sessão |
 | Inscrição na masterclass | Nome, e-mail, telefone, país, gênero, setor e projeto | Gerenciar a sua inscrição e enviar informações; gênero e setor, para elaborar métricas e ter uma aproximação da sua relação com o seu projeto | O seu consentimento | Até 12 meses desde o último contato |
-| Formulário «Criamos juntas» | Nome, país, setor, espaços e modalidade de interesse, se você tem interesse em conteúdos ou ferramentas sensíveis e, se deixar, e-mail ou WhatsApp | Conhecer quais espaços e ferramentas interessam a você para desenhar a oferta da Puente e, se deixar um contato, escrever sobre eles | O seu consentimento | Até 12 meses desde o último contato |
+| Formulário «Criemos juntas» | Nome, e-mail, telefone ou WhatsApp, país de residência, idade, gênero, setor, espaços, temáticas e modalidade de interesse, investimento mensal aproximado (opcional) e se você tem interesse em conteúdos ou ferramentas sensíveis | Conhecer quais espaços e ferramentas interessam a você e seu perfil para desenhar a oferta da Puente, e escrever sobre eles por e-mail ou WhatsApp | O seu consentimento | Até 12 meses desde o último contato |
 | Contratação de A Imperatriz | Dados de contato e de faturamento, e resumos das sessões | Prestar o serviço e faturá-lo | O contrato; o faturamento, uma obrigação legal | Enquanto durar o serviço; as faturas, pelo prazo exigido pela legislação fiscal e comercial |
 | Gravações das sessões | Imagem e voz | Entregar a gravação a você | O seu consentimento | 1 ano (item 3) |
 | Pausa por força maior | O comprovante que você enviar | Avaliar a pausa | O seu consentimento | Até a pausa ser resolvida; depois é apagado |
