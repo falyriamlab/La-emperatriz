@@ -326,6 +326,14 @@
         "label": "¿Qué otro espacio te gustaría?",
         "placeholder": "Cuéntanos cuál"
       },
+      "topics": {
+        "label": "¿Qué temáticas o herramientas te gustaría trabajar?",
+        "hint": "Elige todas las que quieras."
+      },
+      "topicsOther": {
+        "label": "¿Qué otra temática o herramienta te gustaría?",
+        "placeholder": "Cuéntanos cuál"
+      },
       "modality": {
         "label": "Modalidad",
         "placeholder": "Selecciona una opción"
@@ -399,6 +407,15 @@
         "networking": "Encuentros de networking y colaboración",
         "residencias": "Residencias o retiros creativos",
         "otro": "Otro"
+      },
+      "topics": {
+        "financiacion": "Financiación",
+        "sostenibilidad": "Sostenibilidad cultural",
+        "diseno_proyectos": "Diseño de proyectos",
+        "patrocinios": "Búsqueda de patrocinios",
+        "circulacion": "Circulación",
+        "puesta_en_marcha": "Puesta en marcha",
+        "otro": "Otra"
       },
       "modalities": {
         "presencial": "Presencial",

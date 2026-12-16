@@ -15,6 +15,7 @@ import type {
   SectorKey,
   SensitiveToolKey,
   SpaceKey,
+  TopicKey,
 } from "@/lib/creamosJuntas";
 import type { Language } from "@/lib/i18n/LanguageContext";
 
@@ -82,6 +83,10 @@ export type CreamosJuntasPayload = {
   spaces: SpaceKey[];
   /** Only when spaces includes "otro". */
   spacesOther: string;
+  /** Optional: themes or tools she would like to work on. */
+  topics: TopicKey[];
+  /** Only when topics includes "otro". */
+  topicsOther: string;
   modality: ModalityKey;
   wantsSensitiveTools: boolean;
   /** Only when wantsSensitiveTools is true. */

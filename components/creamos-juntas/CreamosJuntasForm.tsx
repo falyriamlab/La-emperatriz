@@ -24,12 +24,14 @@ import {
   SECTORS,
   SENSITIVE_TOOLS,
   SPACES,
+  TOPICS,
   WHATSAPP_COMMUNITY_LINK,
   type CountryKey,
   type ModalityKey,
   type SectorKey,
   type SensitiveToolKey,
   type SpaceKey,
+  type TopicKey,
 } from "@/lib/creamosJuntas";
 import { LEGAL } from "@/lib/legal";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
@@ -44,6 +46,8 @@ type Values = {
   sectorOther: string;
   spaces: SpaceKey[];
   spacesOther: string;
+  topics: TopicKey[];
+  topicsOther: string;
   modality: ModalityKey | "";
   sensitive: "si" | "no" | "";
   sensitiveTools: SensitiveToolKey[];
@@ -65,6 +69,8 @@ const INITIAL_VALUES: Values = {
   sectorOther: "",
   spaces: [],
   spacesOther: "",
+  topics: [],
+  topicsOther: "",
   modality: "",
   sensitive: "",
   sensitiveTools: [],
@@ -81,6 +87,7 @@ const FIELD_ORDER: Field[] = [
   "sectorOther",
   "spaces",
   "spacesOther",
+  "topicsOther",
   "modality",
   "sensitive",
   "sensitiveToolsOther",
@@ -103,6 +110,8 @@ function validate(field: Field, v: Values): ErrorKey | undefined {
       return v.spaces.length ? undefined : "chooseAtLeastOne";
     case "spacesOther":
       return v.spaces.includes("otro") && !v.spacesOther.trim() ? "required" : undefined;
+    case "topicsOther":
+      return v.topics.includes("otro") && !v.topicsOther.trim() ? "required" : undefined;
     case "sensitiveToolsOther":
       return v.sensitive === "si" && v.sensitiveTools.includes("otro") && !v.sensitiveToolsOther.trim()
         ? "required"
@@ -236,6 +245,8 @@ export function CreamosJuntasForm() {
       sectorOther: values.sector === "otro" ? values.sectorOther.trim() : "",
       spaces: values.spaces,
       spacesOther: values.spaces.includes("otro") ? values.spacesOther.trim() : "",
+      topics: values.topics,
+      topicsOther: values.topics.includes("otro") ? values.topicsOther.trim() : "",
       modality: values.modality as ModalityKey,
       wantsSensitiveTools: wantsTools,
       sensitiveTools: wantsTools ? values.sensitiveTools : [],
@@ -285,7 +296,7 @@ export function CreamosJuntasForm() {
   }
 
   function renderTextInput(
-    field: "name" | "contact" | "sectorOther" | "spacesOther" | "sensitiveToolsOther",
+    field: "name" | "contact" | "sectorOther" | "spacesOther" | "topicsOther" | "sensitiveToolsOther",
     copy: { label: string; placeholder: string; hint?: string },
     options: { required: boolean; type?: "text"; autoComplete?: string; inputMode?: "email" | "tel" | "text" },
   ) {
@@ -365,8 +376,8 @@ export function CreamosJuntasForm() {
 
   /** Multi-select group of checkboxes, with its "Otro" text field when picked. */
   function renderCheckGroup<K extends string>(
-    field: "spaces" | "sensitiveTools",
-    otherField: "spacesOther" | "sensitiveToolsOther",
+    field: "spaces" | "topics" | "sensitiveTools",
+    otherField: "spacesOther" | "topicsOther" | "sensitiveToolsOther",
     copy: { label: string; hint: string },
     otherCopy: { label: string; placeholder: string },
     keys: readonly K[],
@@ -622,6 +633,15 @@ export function CreamosJuntasForm() {
                   SPACES,
                   m.options.spaces,
                   true,
+                )}
+                {renderCheckGroup(
+                  "topics",
+                  "topicsOther",
+                  m.fields.topics,
+                  m.fields.topicsOther,
+                  TOPICS,
+                  m.options.topics,
+                  false,
                 )}
                 {renderSelect("modality", m.fields.modality, MODALITIES, m.options.modalities)}
                 {renderSensitiveField()}
