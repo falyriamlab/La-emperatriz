@@ -14,6 +14,8 @@ const base = {
   sectorOther: "",
   spaces: ["talleres", "mentorias"],
   spacesOther: "",
+  topics: ["financiacion", "circulacion"],
+  topicsOther: "",
   modality: "mixta",
   wantsSensitiveTools: true,
   sensitiveTools: ["meditaciones", "escritura"],
@@ -128,6 +130,31 @@ test("textos que no son texto → invalid_*_other", () => {
   rejected(withChanges({ sectorOther: 5 }), "invalid_sector_other");
   rejected(withChanges({ spacesOther: {} }), "invalid_spaces_other");
 });
+// ── Temáticas (opcionales) ─────────────────────────────────────────────────
+test("temáticas válidas → se guardan con etiquetas en español", () => {
+  const s = accepted(withChanges({ topics: ["patrocinios", "puesta_en_marcha", "patrocinios"] }));
+  assert.equal(s.cell(CJ, "topics"), "Búsqueda de patrocinios, Puesta en marcha");
+});
+test("temáticas vacías o ausentes (formulario anterior) → válido y vacío", () => {
+  for (const topics of [[], undefined]) {
+    const s = accepted(withChanges({ topics }));
+    assert.equal(s.cell(CJ, "topics"), "");
+  }
+});
+test("temática Otra con texto → se guarda; sin texto → invalid_topics_other", () => {
+  const s = accepted(withChanges({ topics: ["otro"], topicsOther: "Derechos de autor" }));
+  assert.equal(s.cell(CJ, "topics"), "Otra");
+  assert.equal(s.cell(CJ, "topicsOther"), "Derechos de autor");
+  rejected(withChanges({ topics: ["otro"], topicsOther: "" }), "invalid_topics_other");
+});
+test("texto de temática sin elegir Otra → se descarta", () => {
+  const s = accepted(withChanges({ topics: ["financiacion"], topicsOther: "ignorado" }));
+  assert.equal(s.cell(CJ, "topicsOther"), "");
+});
+test("temáticas: no lista o clave desconocida → invalid_topics", () => {
+  for (const topics of ["financiacion", ["yoga"], [5], null]) rejected(withChanges({ topics }), "invalid_topics");
+  rejected(withChanges({ topicsOther: {} }), "invalid_topics_other");
+});
 test("idioma desconocido → invalid_language", () => rejected(withChanges({ language: "fr" }), "invalid_language"));
 test("metadatos que no son texto → invalid_metadata", () => rejected(withChanges({ pageUrl: { a: 1 } }), "invalid_metadata"));
 
@@ -188,6 +215,7 @@ for (const [tsName, gsName, dictName] of [
   ["COUNTRIES", "CJ_COUNTRIES", "countries"],
   ["SECTORS", "CJ_SECTORS", "sectors"],
   ["SPACES", "CJ_SPACES", "spaces"],
+  ["TOPICS", "CJ_TOPICS", "topics"],
   ["MODALITIES", "CJ_MODALITIES", "modalities"],
   ["SENSITIVE_TOOLS", "CJ_SENSITIVE_TOOLS", "sensitive"],
 ]) {

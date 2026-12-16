@@ -261,6 +261,8 @@ válidos. Errores propios, además de `invalid_name`, `invalid_language`,
 | `invalid_sector_other` | Sector "Otro" sin texto, o texto que no es texto |
 | `invalid_spaces` | Lista vacía, que no es lista, o con una clave que no está en `CJ_SPACES` |
 | `invalid_spaces_other` | Espacio "Otro" sin texto |
+| `invalid_topics` | Temáticas que no son lista o con una clave que no está en `CJ_TOPICS` (vacías o ausentes son válidas) |
+| `invalid_topics_other` | Temática "Otra" sin texto |
 | `invalid_sensitive` | `wantsSensitiveTools` no es verdadero/falso |
 | `invalid_sensitive_tools` | Clave que no está en `CJ_SENSITIVE_TOOLS` |
 | `invalid_sensitive_tools_other` | Herramienta "Otro" sin texto |
@@ -268,12 +270,12 @@ válidos. Errores propios, además de `invalid_name`, `invalid_language`,
 
 Columnas de la pestaña "Creamos juntas" (orden de `CREAMOS_JUNTAS_COLUMNS`):
 `submittedAt`, `name`, `country`, `sector`, `sectorOther`, `spaces`,
-`spacesOther`, `modality`, `wantsSensitiveTools` (`Sí`/`No`),
+`spacesOther`, `topics`, `topicsOther`, `modality`, `wantsSensitiveTools` (`Sí`/`No`),
 `sensitiveTools`, `sensitiveToolsOther`, `contact`, `language`, `consent`,
 `consentAt`, `pageUrl`, `receivedAt`.
 
-Si cambian las opciones (países, sectores, espacios, modalidades,
-herramientas), cambian a la vez `lib/creamosJuntas.ts`, `es.json` / `pt.json`
+Si cambian las opciones (países, sectores, espacios, temáticas,
+modalidades, herramientas), cambian a la vez `lib/creamosJuntas.ts`, `es.json` / `pt.json`
 y las listas `CJ_*` de `Code.gs`; una prueba comprueba que coinciden. Si
 cambian las columnas, borra la fila de encabezados de la pestaña (o la
 pestaña entera) antes de publicar la nueva versión.
