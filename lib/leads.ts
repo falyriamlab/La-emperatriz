@@ -10,7 +10,10 @@
 
 import type { CountryCode } from "@/lib/countries";
 import type {
+  AgeKey,
+  BudgetKey as CjBudgetKey,
   CountryKey,
+  GenderKey as CjGenderKey,
   ModalityKey,
   SectorKey,
   SensitiveToolKey,
@@ -73,10 +76,14 @@ export type MasterclassPayload = {
   submittedAt: string;
 };
 
-/** /creamos-juntas form. Only name, country, sector, spaces, modality and consent are required. */
+/** /creamos-juntas form. Optional: topics, budget and the sensitive-tools questions. */
 export type CreamosJuntasPayload = {
   name: string;
+  email: string;
+  phone: string;
   country: CountryKey;
+  age: AgeKey;
+  gender: CjGenderKey;
   sector: SectorKey;
   /** Only when sector is "otro". */
   sectorOther: string;
@@ -88,12 +95,12 @@ export type CreamosJuntasPayload = {
   /** Only when topics includes "otro". */
   topicsOther: string;
   modality: ModalityKey;
+  /** Optional: monthly amount she could invest ("" when not answered). */
+  budget: CjBudgetKey | "";
   wantsSensitiveTools: boolean;
   /** Only when wantsSensitiveTools is true. */
   sensitiveTools: SensitiveToolKey[];
   sensitiveToolsOther: string;
-  /** Optional: an email or a phone/WhatsApp, as typed. */
-  contact: string;
   language: Language;
   consent: true;
   consentAt: string;

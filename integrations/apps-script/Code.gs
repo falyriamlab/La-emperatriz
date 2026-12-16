@@ -81,7 +81,11 @@ const GENDERS = ["masculino", "femenino", "no_binario", "prefiero_no_decirlo"];
 const CREAMOS_JUNTAS_COLUMNS = [
   "submittedAt",
   "name",
+  "email",
+  "phone",
   "country",
+  "age",
+  "gender",
   "sector",
   "sectorOther",
   "spaces",
@@ -89,10 +93,10 @@ const CREAMOS_JUNTAS_COLUMNS = [
   "topics",
   "topicsOther",
   "modality",
+  "budget",
   "wantsSensitiveTools",
   "sensitiveTools",
   "sensitiveToolsOther",
-  "contact",
   "language",
   "consent",
   "consentAt",
@@ -123,7 +127,12 @@ const CJ_TOPICS = {
   patrocinios: "Búsqueda de patrocinios", circulacion: "Circulación", puesta_en_marcha: "Puesta en marcha",
   otro: "Otra",
 };
-const CJ_MODALITIES = { presencial: "Presencial", virtual: "Virtual", mixta: "Mixta", indiferente: "Me da igual" };
+const CJ_AGES = { "25_35": "25 - 35", "36_45": "36 - 45", "46_55": "46 - 55", otro: "Otro" };
+const CJ_GENDERS = { femenino: "Femenino", masculino: "Masculino", no_binario: "No binario", prefiero_no_decirlo: "Prefiero no decirlo" };
+const CJ_BUDGETS = {
+  menos_50: "Menos de 50 €", "50_100": "Entre 50 € y 100 €", "100_200": "Entre 100 € y 200 €", mas_200: "Más de 200 €",
+};
+const CJ_MODALITIES = { presencial: "Presencial", virtual: "Virtual", mixta: "Mixta", indiferente: "Cualquiera" };
 const CJ_SENSITIVE_TOOLS = {
   meditaciones: "Meditaciones guiadas", escucha: "Ejercicios de escucha corporal", manifestacion: "Manifestación",
   escritura: "Escritura y diario creativo", respiracion: "Respiración y pausas de descanso",
@@ -324,9 +333,10 @@ function validateMasterclass_(d) {
 }
 
 // Formulario de /creamos-juntas (CreamosJuntasForm.tsx). Mismas reglas que el
-// formulario, nunca más estrictas: obligatorios nombre, país, sector, al menos
-// un espacio, modalidad y consentimiento; los campos "Otro" solo cuando se
-// elige "Otro"; el contacto es opcional (correo o teléfono si viene). Las
+// formulario, nunca más estrictas: obligatorios nombre, correo, teléfono, país,
+// edad, género, sector, al menos un espacio, modalidad y consentimiento; los
+// campos "Otro" solo cuando se elige "Otro"; temáticas e inversión mensual
+// son opcionales. Las
 // claves se sustituyen por su etiqueta en español para que la hoja se lea.
 function validateCreamosJuntas_(d) {
   if (d.consent !== true) return "no_consent";
@@ -335,8 +345,26 @@ function validateCreamosJuntas_(d) {
   if (name === null) return "invalid_name";
   d.name = name;
 
+  // Correo y teléfono obligatorios (reglas del cliente: EMAIL_RE y 7–15 dígitos).
+  const email = requiredText_(d.email);
+  if (email === null || !EMAIL_RE.test(email)) return "invalid_email";
+  d.email = email;
+  const phone = requiredText_(d.phone);
+  if (phone === null) return "invalid_phone";
+  const phoneDigits = phone.replace(/\D/g, "").length;
+  if (!PHONE_CHARS_RE.test(phone) || phoneDigits < PHONE_MIN_DIGITS || phoneDigits > PHONE_MAX_DIGITS) return "invalid_phone";
+  d.phone = phone;
+
   const country = labelOf_(CJ_COUNTRIES, d.country);
   if (country === null) return "invalid_country";
+  const age = labelOf_(CJ_AGES, d.age);
+  if (age === null) return "invalid_age";
+  const gender = labelOf_(CJ_GENDERS, d.gender);
+  if (gender === null) return "invalid_gender";
+  // Inversión mensual: opcional (vacía o ausente es válido).
+  const budgetKey = d.budget === undefined || d.budget === "" ? "" : d.budget;
+  const budget = budgetKey === "" ? "" : labelOf_(CJ_BUDGETS, budgetKey);
+  if (budget === null) return "invalid_budget";
   const sector = labelOf_(CJ_SECTORS, d.sector);
   if (sector === null) return "invalid_sector";
   const modality = labelOf_(CJ_MODALITIES, d.modality);
@@ -379,20 +407,14 @@ function validateCreamosJuntas_(d) {
     if (tools.keys.indexOf("otro") === -1) toolsOther = "";
   }
 
-  // Contacto opcional: vacío, o un correo, o un teléfono (reglas del cliente).
-  const contact = optionalText_(d.contact);
-  if (contact === null) return "invalid_contact";
-  if (contact !== "") {
-    const digits = contact.replace(/\D/g, "").length;
-    const isPhone = PHONE_CHARS_RE.test(contact) && digits >= PHONE_MIN_DIGITS && digits <= PHONE_MAX_DIGITS;
-    if (!EMAIL_RE.test(contact) && !isPhone) return "invalid_contact";
-  }
-
   if (d.language !== "es" && d.language !== "pt") return "invalid_language";
   const meta = metadataError_(d);
   if (meta) return meta;
 
   d.country = country;
+  d.age = age;
+  d.gender = gender;
+  d.budget = budget;
   d.sector = sector;
   d.modality = modality;
   d.spaces = spaces.labels;
@@ -400,7 +422,6 @@ function validateCreamosJuntas_(d) {
   d.wantsSensitiveTools = d.wantsSensitiveTools ? "Sí" : "No";
   d.sensitiveTools = tools.labels;
   d.sensitiveToolsOther = toolsOther;
-  d.contact = contact;
   return "";
 }
 

@@ -249,10 +249,10 @@ El navegador manda **claves** (`espana`, `mentorias`…, de
 (`España`, `Mentorías`…), para que la hoja se lea sin traducir. Las listas
 (espacios, herramientas) van en una sola celda, separadas por comas.
 
-Obligatorios: nombre, país, sector, al menos un espacio, modalidad,
-`wantsSensitiveTools` (sí/no) y consentimiento. Los campos "Otro" solo
-cuando se elige "Otro". El contacto es opcional: si viene, correo o teléfono
-válidos. Errores propios, además de `invalid_name`, `invalid_language`,
+Obligatorios: nombre, correo, teléfono (7–15 dígitos), país de residencia,
+edad, género, sector, al menos un espacio, modalidad, `wantsSensitiveTools`
+(sí/no) y consentimiento. Los campos "Otro" solo cuando se elige "Otro".
+Opcionales: temáticas y inversión mensual (`budget`). Errores propios, además de `invalid_name`, `invalid_language`,
 `invalid_metadata` y `no_consent`:
 
 | Respuesta | Significado |
@@ -266,16 +266,18 @@ válidos. Errores propios, además de `invalid_name`, `invalid_language`,
 | `invalid_sensitive` | `wantsSensitiveTools` no es verdadero/falso |
 | `invalid_sensitive_tools` | Clave que no está en `CJ_SENSITIVE_TOOLS` |
 | `invalid_sensitive_tools_other` | Herramienta "Otro" sin texto |
-| `invalid_contact` | Contacto con valor que no es correo ni teléfono |
+| `invalid_email`, `invalid_phone` | Correo o teléfono vacíos o que no cumplen la regla del formulario |
+| `invalid_age`, `invalid_gender`, `invalid_budget` | Clave que no está en `CJ_AGES`, `CJ_GENDERS` o `CJ_BUDGETS` (la inversión vacía es válida) |
 
 Columnas de la pestaña "Creamos juntas" (orden de `CREAMOS_JUNTAS_COLUMNS`):
-`submittedAt`, `name`, `country`, `sector`, `sectorOther`, `spaces`,
-`spacesOther`, `topics`, `topicsOther`, `modality`, `wantsSensitiveTools` (`Sí`/`No`),
-`sensitiveTools`, `sensitiveToolsOther`, `contact`, `language`, `consent`,
+`submittedAt`, `name`, `email`, `phone`, `country`, `age`, `gender`, `sector`,
+`sectorOther`, `spaces`, `spacesOther`, `topics`, `topicsOther`, `modality`,
+`budget`, `wantsSensitiveTools` (`Sí`/`No`), `sensitiveTools`,
+`sensitiveToolsOther`, `language`, `consent`,
 `consentAt`, `pageUrl`, `receivedAt`.
 
 Si cambian las opciones (países, sectores, espacios, temáticas,
-modalidades, herramientas), cambian a la vez `lib/creamosJuntas.ts`, `es.json` / `pt.json`
+modalidades, edades, géneros, inversiones, herramientas), cambian a la vez `lib/creamosJuntas.ts`, `es.json` / `pt.json`
 y las listas `CJ_*` de `Code.gs`; una prueba comprueba que coinciden. Si
 cambian las columnas, borra la fila de encabezados de la pestaña (o la
 pestaña entera) antes de publicar la nueva versión.
@@ -301,7 +303,7 @@ resuelva Node y no la terminal. Sale con código 0 si todo pasa.
 |---|---|
 | `tests/contact.test.mjs` | Formulario de la landing (hoja "Leads"): las 59 pruebas originales más una que comprueba que, con el valor real de `NOTIFY_EMAIL`, el aviso va a `hola@somospuentecultural.com` — `REQUIRED` sincronizado con el formulario, validación campo por campo, apóstrofo anti-fórmula, metadatos y `form` que no son texto (→ `invalid_metadata` / `invalid_form`), aviso por correo (la fila se escribe antes del correo y un fallo del correo no cambia la respuesta), límite de 20 avisos/hora y paridad con `ContactForm.tsx`. |
 | `tests/masterclass.test.mjs` | Inscripción de `/masterclass` (hoja "Masterclass"): enrutado por `form` (desconocido, `constructor`, `__proto__`, `"Masterclass"`, `" masterclass"`, o no texto como `["masterclass"]`, objeto, número o `null` → `invalid_form`), un caso válido y uno inválido por campo, metadatos que no son texto (→ `invalid_metadata`), apóstrofo en todas las columnas de texto, recorte a 500 y a 2000 caracteres en `project`, contador de avisos compartido con la landing y paridad con `MasterclassForm.tsx`. |
-| `tests/creamos-juntas.test.mjs` | Formulario de `/creamos-juntas` (hoja "Creamos juntas"): claves → etiquetas en español, campos "Otro", herramientas sensibles según el sí/no, contacto opcional, un caso inválido por campo, apóstrofo anti-fórmula, recorte a 200, aviso por correo con límite compartido y paridad de claves y etiquetas con `lib/creamosJuntas.ts` y `es.json`. |
+| `tests/creamos-juntas.test.mjs` | Formulario de `/creamos-juntas` (hoja "Creamos juntas"): claves → etiquetas en español, campos "Otro", herramientas sensibles según el sí/no, correo y teléfono obligatorios, edad, género e inversión, un caso inválido por campo, apóstrofo anti-fórmula, recorte a 200, aviso por correo con límite compartido y paridad de claves y etiquetas con `lib/creamosJuntas.ts` y `es.json`. |
 
 Las pruebas de paridad leen las reglas del propio código del sitio
 (`components/form/fields.tsx`, `ContactForm.tsx`, `MasterclassForm.tsx`), así

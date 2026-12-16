@@ -9,7 +9,11 @@ const LEADS = "Leads";
 const base = {
   form: "creamos-juntas",
   name: "Ana Pérez",
+  email: "ana@example.com",
+  phone: "+34 600 000 000",
   country: "espana",
+  age: "36_45",
+  gender: "femenino",
   sector: "musica",
   sectorOther: "",
   spaces: ["talleres", "mentorias"],
@@ -17,10 +21,10 @@ const base = {
   topics: ["financiacion", "circulacion"],
   topicsOther: "",
   modality: "mixta",
+  budget: "50_100",
   wantsSensitiveTools: true,
   sensitiveTools: ["meditaciones", "escritura"],
   sensitiveToolsOther: "",
-  contact: "ana@example.com",
   language: "es",
   consent: true,
   consentAt: "2026-12-15T10:00:00Z",
@@ -158,20 +162,36 @@ test("temáticas: no lista o clave desconocida → invalid_topics", () => {
 test("idioma desconocido → invalid_language", () => rejected(withChanges({ language: "fr" }), "invalid_language"));
 test("metadatos que no son texto → invalid_metadata", () => rejected(withChanges({ pageUrl: { a: 1 } }), "invalid_metadata"));
 
-// ── Contacto opcional ──────────────────────────────────────────────────────
-test("contacto vacío, ausente o null → válido", () => {
-  for (const contact of ["", undefined, null]) {
-    const s = accepted(withChanges({ contact }));
-    assert.equal(s.cell(CJ, "contact"), "");
-  }
+// ── Correo y teléfono obligatorios ─────────────────────────────────────────
+test("correo y teléfono válidos → se guardan (teléfono con apóstrofo anti-fórmula)", () => {
+  const s = accepted(withChanges({ email: " ana@example.com ", phone: " +34 600 000 000 " }));
+  assert.equal(s.cell(CJ, "email"), "ana@example.com");
+  assert.equal(s.cell(CJ, "phone"), "'+34 600 000 000");
 });
-test("contacto: correo o teléfono válidos", () => {
-  assert.equal(accepted(withChanges({ contact: " ana@example.com " })).cell(CJ, "contact"), "ana@example.com");
-  // El teléfono empieza por "+": el apóstrofo anti-fórmula lo guarda como texto.
-  assert.equal(accepted(withChanges({ contact: "+34 600 000 000" })).cell(CJ, "contact"), "'+34 600 000 000");
+test("correo vacío, ausente o inválido → invalid_email", () => {
+  for (const email of ["", "   ", undefined, null, "hola", "a@b", 5]) rejected(withChanges({ email }), "invalid_email");
 });
-test("contacto con valor que no es correo ni teléfono → invalid_contact", () => {
-  for (const contact of ["hola", "12345", "a@b", 5]) rejected(withChanges({ contact }), "invalid_contact");
+test("teléfono vacío, ausente o inválido → invalid_phone", () => {
+  for (const phone of ["", "   ", undefined, null, "abc", "12345", "1234567890123456", 5]) rejected(withChanges({ phone }), "invalid_phone");
+});
+
+// ── Edad, género e inversión mensual ───────────────────────────────────────
+test("edad y género se guardan como etiquetas en español", () => {
+  const s = accepted(withChanges({ age: "25_35", gender: "prefiero_no_decirlo" }));
+  assert.equal(s.cell(CJ, "age"), "25 - 35");
+  assert.equal(s.cell(CJ, "gender"), "Prefiero no decirlo");
+});
+test("edad o género vacíos o desconocidos → invalid_age / invalid_gender", () => {
+  for (const age of ["", undefined, "18_24", 5]) rejected(withChanges({ age }), "invalid_age");
+  for (const gender of ["", undefined, "otro", 5]) rejected(withChanges({ gender }), "invalid_gender");
+});
+test("inversión mensual: etiqueta en español; vacía o ausente → válido; desconocida → invalid_budget", () => {
+  assert.equal(accepted(withChanges({ budget: "mas_200" })).cell(CJ, "budget"), "Más de 200 €");
+  for (const budget of ["", undefined]) assert.equal(accepted(withChanges({ budget })).cell(CJ, "budget"), "");
+  for (const budget of ["gratis", 5, null]) rejected(withChanges({ budget }), "invalid_budget");
+});
+test("modalidad \"indiferente\" se guarda como Cualquiera", () => {
+  assert.equal(accepted(withChanges({ modality: "indiferente" })).cell(CJ, "modality"), "Cualquiera");
 });
 
 // ── Seguridad y límites ────────────────────────────────────────────────────
@@ -209,7 +229,7 @@ test("comparte el límite de 20 avisos por hora con los otros formularios", () =
 });
 
 // ── Paridad con el sitio ───────────────────────────────────────────────────
-const tsList = (name) => [...read("lib/creamosJuntas.ts").match(new RegExp(`export const ${name} = \\[([\\s\\S]*?)\\] as const;`))[1].matchAll(/"([a-z_]+)"/g)].map((m) => m[1]);
+const tsList = (name) => [...read("lib/creamosJuntas.ts").match(new RegExp(`export const ${name} = \\[([\\s\\S]*?)\\] as const;`))[1].matchAll(/"([a-z0-9_]+)"/g)].map((m) => m[1]);
 const es = JSON.parse(read("lib/i18n/es.json")).creamosJuntas.options;
 for (const [tsName, gsName, dictName] of [
   ["COUNTRIES", "CJ_COUNTRIES", "countries"],
@@ -217,6 +237,9 @@ for (const [tsName, gsName, dictName] of [
   ["SPACES", "CJ_SPACES", "spaces"],
   ["TOPICS", "CJ_TOPICS", "topics"],
   ["MODALITIES", "CJ_MODALITIES", "modalities"],
+  ["AGES", "CJ_AGES", "ages"],
+  ["GENDERS", "CJ_GENDERS", "genders"],
+  ["BUDGETS", "CJ_BUDGETS", "budgets"],
   ["SENSITIVE_TOOLS", "CJ_SENSITIVE_TOOLS", "sensitive"],
 ]) {
   test(`${gsName}: claves iguales a lib/creamosJuntas.ts y etiquetas iguales a es.json`, () => {
