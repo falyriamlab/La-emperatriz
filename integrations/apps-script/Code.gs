@@ -86,6 +86,8 @@ const CREAMOS_JUNTAS_COLUMNS = [
   "sectorOther",
   "spaces",
   "spacesOther",
+  "topics",
+  "topicsOther",
   "modality",
   "wantsSensitiveTools",
   "sensitiveTools",
@@ -115,6 +117,11 @@ const CJ_SPACES = {
   asesorias: "Asesorías puntuales", circulos: "Círculos de conversación y comunidad de práctica",
   laboratorios: "Laboratorios de cocreación", clinicas: "Clínicas de proyecto",
   networking: "Encuentros de networking y colaboración", residencias: "Residencias o retiros creativos", otro: "Otro",
+};
+const CJ_TOPICS = {
+  financiacion: "Financiación", sostenibilidad: "Sostenibilidad cultural", diseno_proyectos: "Diseño de proyectos",
+  patrocinios: "Búsqueda de patrocinios", circulacion: "Circulación", puesta_en_marcha: "Puesta en marcha",
+  otro: "Otra",
 };
 const CJ_MODALITIES = { presencial: "Presencial", virtual: "Virtual", mixta: "Mixta", indiferente: "Me da igual" };
 const CJ_SENSITIVE_TOOLS = {
@@ -350,6 +357,16 @@ function validateCreamosJuntas_(d) {
   if (otherSpace && spacesOther === "") return "invalid_spaces_other";
   d.spacesOther = otherSpace ? spacesOther : "";
 
+  // Temáticas: opcionales. Si faltan (formulario anterior en caché) se
+  // tratan como lista vacía; si vienen, deben ser claves válidas.
+  const topics = labelsOf_(CJ_TOPICS, d.topics === undefined ? [] : d.topics);
+  if (topics === null) return "invalid_topics";
+  const topicsOther = optionalText_(d.topicsOther);
+  if (topicsOther === null) return "invalid_topics_other";
+  const otherTopic = topics.keys.indexOf("otro") !== -1;
+  if (otherTopic && topicsOther === "") return "invalid_topics_other";
+  d.topicsOther = otherTopic ? topicsOther : "";
+
   if (typeof d.wantsSensitiveTools !== "boolean") return "invalid_sensitive";
   let tools = { keys: [], labels: [] };
   let toolsOther = "";
@@ -379,6 +396,7 @@ function validateCreamosJuntas_(d) {
   d.sector = sector;
   d.modality = modality;
   d.spaces = spaces.labels;
+  d.topics = topics.labels;
   d.wantsSensitiveTools = d.wantsSensitiveTools ? "Sí" : "No";
   d.sensitiveTools = tools.labels;
   d.sensitiveToolsOther = toolsOther;
