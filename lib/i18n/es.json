@@ -476,11 +476,10 @@
     "sending": "Enviando…",
     "thanks": {
       "title": "Gracias, {name}",
-      "body": "Tus respuestas ya están con nosotras. Mira este video y descubre tu regalo.",
+      "body": "Tus respuestas ya están con nosotras. Mira este video.",
       "videoTitle": "Video de bienvenida de Creemos juntas",
       "videoPlaceholder": "El video estará aquí muy pronto.",
-      "giftTitle": "Tu regalo",
-      "giftBody": "Aquí irá la descripción de tu regalo. Texto provisional.",
+      "videoFallback": "Tu navegador no puede reproducir este video.",
       "cta": "Unirme a la comunidad de WhatsApp",
       "newTab": "se abre en una pestaña nueva",
       "note": "WhatsApp se abre en una pestaña nueva."
