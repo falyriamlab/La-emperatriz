@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { MdCardGiftcard, MdCheck } from "react-icons/md";
+import { MdCheck } from "react-icons/md";
 import { CTAButton } from "@/components/CTAButton";
 import { DecorativeSvg } from "@/components/decorative/DecorativeSvg";
 import {
@@ -619,14 +619,6 @@ export function CreamosJuntasForm() {
                     {m.thanks.videoPlaceholder}
                   </div>
                 )}
-              </div>
-
-              <div className="mt-6 rounded-2xl border border-lila/40 bg-lila/10 p-6 text-left">
-                <h3 className="flex items-center gap-3 text-lg font-bold text-morado-oscuro">
-                  <MdCardGiftcard aria-hidden="true" className="h-6 w-6 flex-none" />
-                  {m.thanks.giftTitle}
-                </h3>
-                <p className="mt-2 text-base text-negro/80">{m.thanks.giftBody}</p>
               </div>
 
               <CTAButton
