@@ -39,6 +39,7 @@ import {
   type SpaceKey,
   type TopicKey,
 } from "@/lib/creamosJuntas";
+import { BASE_PATH } from "@/lib/basePath";
 import { LEGAL } from "@/lib/legal";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { submitCreamosJuntas } from "@/lib/leads";
@@ -598,18 +599,21 @@ export function CreamosJuntasForm() {
               </h2>
               <p className="mx-auto mt-4 max-w-md text-lg text-negro/80">{m.thanks.body}</p>
 
-              {/* Placeholder URL lives in lib/creamosJuntas.ts; empty → notice. */}
+              {/* Video path lives in lib/creamosJuntas.ts; empty → notice. */}
               <div className="mt-8 overflow-hidden rounded-2xl bg-lila/10">
                 {CREAMOS_JUNTAS_VIDEO_URL ? (
-                  <iframe
-                    src={CREAMOS_JUNTAS_VIDEO_URL}
-                    title={m.thanks.videoTitle}
-                    loading="lazy"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allow="encrypted-media; picture-in-picture"
-                    allowFullScreen
-                    className="aspect-video w-full border-0"
-                  />
+                  // Own file: no third party. Nothing downloads until play
+                  // (preload metadata); #t=0.1 shows a first frame on iOS.
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    src={`${BASE_PATH}${CREAMOS_JUNTAS_VIDEO_URL}#t=0.1`}
+                    aria-label={m.thanks.videoTitle}
+                    className="aspect-video w-full bg-negro"
+                  >
+                    {m.thanks.videoFallback}
+                  </video>
                 ) : (
                   <div className="flex aspect-video items-center justify-center px-6 text-center text-base text-negro/75">
                     {m.thanks.videoPlaceholder}

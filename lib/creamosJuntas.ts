@@ -47,7 +47,10 @@ export type BudgetKey = (typeof BUDGETS)[number];
 export type ModalityKey = (typeof MODALITIES)[number];
 export type SensitiveToolKey = (typeof SENSITIVE_TOOLS)[number];
 
-/** Placeholders until the final assets exist. An empty video URL shows a notice instead of an iframe. */
-export const CREAMOS_JUNTAS_VIDEO_URL = "";
+/**
+ * Welcome video, served from public/video (no third party). Spanish audio, no
+ * captions yet. An empty path shows a notice instead of the player.
+ */
+export const CREAMOS_JUNTAS_VIDEO_URL = "/video/puente-feliz-2027.mp4";
 // Community of /creamos-juntas (its own, different from /masterclass).
 export const WHATSAPP_COMMUNITY_LINK = "https://chat.whatsapp.com/H4bXofG02KwFhyqw6oxql2";

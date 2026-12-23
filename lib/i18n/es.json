@@ -479,6 +479,7 @@
       "body": "Tus respuestas ya están con nosotras. Mira este video y descubre tu regalo.",
       "videoTitle": "Video de bienvenida de Creemos juntas",
       "videoPlaceholder": "El video estará aquí muy pronto.",
+      "videoFallback": "Tu navegador no puede reproducir este video.",
       "giftTitle": "Tu regalo",
       "giftBody": "Aquí irá la descripción de tu regalo. Texto provisional.",
       "cta": "Unirme a la comunidad de WhatsApp",
