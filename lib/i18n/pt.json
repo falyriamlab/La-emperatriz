@@ -476,7 +476,7 @@
     "sending": "Enviando…",
     "thanks": {
       "title": "Obrigada, {name}",
-      "body": "Suas respostas já estão conosco. Assista a este vídeo.",
+      "body": "Suas respostas são muito importantes para a nossa comunidade. Deixamos uma mensagem muito especial para você aqui embaixo:",
       "videoTitle": "Vídeo de boas-vindas de Criemos juntas",
       "videoPlaceholder": "O vídeo estará aqui em breve.",
       "videoFallback": "Seu navegador não consegue reproduzir este vídeo.",
